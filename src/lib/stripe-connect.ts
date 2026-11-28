@@ -116,8 +116,8 @@ export async function canReceiveTransfers(accountId: string) {
 }
 
 /**
- * Re-check a seller's payout status with Stripe and save it. Used when the seller returns from
- * onboarding, on their dashboard, and at checkout, so readiness never depends on a webhook alone.
+ * Re-check a seller's payout status with Stripe and save it. Used on the seller's dashboard and at
+ * checkout, so readiness never depends on a webhook or a status saved under a different Stripe key.
  */
 export async function refreshSellerPayoutStatus(userId: string) {
   const admin = createAdminClient();
@@ -132,6 +132,17 @@ export async function refreshSellerPayoutStatus(userId: string) {
   try {
     ready = await canReceiveTransfers(profile.stripe_connect_account_id);
   } catch (e) {
+    if (isMissingAccount(e)) {
+      // The saved account isn't visible to this Stripe key: almost always one made while the site
+      // ran on a test key. It can't receive live payouts, so stop treating the seller as ready;
+      // "Set up payouts" then replaces it with a live account.
+      console.warn(`Stripe account for user ${userId} not found with this key; marking payouts not set up`);
+      if (profile.stripe_connect_onboarded) {
+        await admin.from('profiles').update({ stripe_connect_onboarded: false }).eq('id', userId);
+      }
+      return false;
+    }
+    // Stripe unreachable or similar: fall back to the last known status.
     console.error('Could not check seller payout status', e);
     return !!profile.stripe_connect_onboarded;
   }
