@@ -36,9 +36,9 @@ export async function POST(req: Request) {
   }
 
   const seller = (listing as any).profiles;
-  const sellerReady =
-    !!seller?.stripe_connect_account_id &&
-    (seller.stripe_connect_onboarded || (await refreshSellerPayoutStatus(listing.seller_id)));
+  // Ask Stripe, not the saved flag, so a buyer never pays for a saddle whose seller can't be paid
+  // (e.g. an account set up in test mode).
+  const sellerReady = !!seller?.stripe_connect_account_id && (await refreshSellerPayoutStatus(listing.seller_id));
   if (!sellerReady) {
     return NextResponse.json(
       { error: 'This seller has not finished payout setup yet. Check back soon.' },

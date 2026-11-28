@@ -19,10 +19,9 @@ export default async function DashboardPage() {
   if (claimedId) redirect(claimedEditUrl(claimedId));
 
   const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single();
-  // Started payout setup but not marked ready yet (e.g. just back from Stripe): ask Stripe.
-  const payoutsReady =
-    !!profile?.stripe_connect_onboarded ||
-    (!!profile?.stripe_connect_account_id && (await refreshSellerPayoutStatus(user.id)));
+  // Always ask Stripe rather than trusting the saved flag: a seller marked ready with an account
+  // made in test mode can't be paid live, and needs the "Set up payouts" button again.
+  const payoutsReady = !!profile?.stripe_connect_account_id && (await refreshSellerPayoutStatus(user.id));
   const payoutsStarted = !!profile?.stripe_connect_account_id;
   const { data: listings } = await supabase
     .from('listings')
