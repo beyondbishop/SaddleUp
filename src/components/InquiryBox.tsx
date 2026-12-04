@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import { goToSignIn } from '@/lib/return-to';
+import { CONTACT_WARNING, hasContactInfo } from '@/lib/contact-info';
 
 /** Tell the other person (email, and text if they opted in). keepalive lets it finish as we navigate away. */
 export function alertRecipient(messageId: string) {
@@ -93,6 +94,9 @@ export default function InquiryBox({ listingId, sellerId, buttonLabel = 'Ask a Q
         rows={3}
         className="w-full border rounded p-2 text-sm mb-2"
       />
+      {hasContactInfo(message) && (
+        <p role="status" className="text-xs text-saddle-ink bg-saddle-sand border border-saddle-line rounded p-2 mb-2">{CONTACT_WARNING}</p>
+      )}
       <button type="submit" disabled={sending} className="bg-saddle-brown text-white px-4 py-2 rounded-md font-semibold text-sm">
         {sending ? 'Sending…' : buttonLabel}
       </button>
