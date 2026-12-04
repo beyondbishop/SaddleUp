@@ -131,6 +131,17 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
         )}
       </section>
 
+      {pulse.contactShared.length > 0 && (
+        <section>
+          <h2 className="font-semibold text-saddle-ink">Phone numbers or emails shared</h2>
+          <p className="text-xs text-saddle-muted mb-2">
+            People trying to take a conversation off SaddleUp. New ones are hidden automatically; ones sent before
+            that went through as written.
+          </p>
+          <ConvoList items={pulse.contactShared} now={now} />
+        </section>
+      )}
+
       <section>
         <h2 className="font-semibold text-saddle-ink mb-2">Messages by person</h2>
         {users.length === 0 ? (

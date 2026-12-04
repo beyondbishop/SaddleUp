@@ -11,7 +11,7 @@ const TZ = 'America/New_York';
 /** A conversation counts as waiting once its last message has had no answer for this long. */
 export const WAITING_HOURS = 24;
 
-type Msg = { id: string; conversation_id: string; sender_id: string; body: string; created_at: string };
+type Msg = { id: string; conversation_id: string; sender_id: string; body: string; created_at: string; has_contact_info: boolean };
 type Convo = { id: string; listing_id: string | null; buyer_id: string | null; seller_id: string | null; created_at: string };
 
 export type Person = { id: string; name: string; email: string | null; isAdmin: boolean };
@@ -45,6 +45,8 @@ export type MessagePulse = {
   daily: { day: string; label: string; messages: number; newConversations: number }[];
   users: UserActivity[];
   waiting: ConvoSummary[];
+  /** Messages with a phone number or email in them (hidden, or sent before hiding began), newest first. */
+  contactShared: ConvoSummary[];
   recent: ConvoSummary[];
 };
 
@@ -65,7 +67,7 @@ export async function loadMessagePulse(days: StatRange): Promise<MessagePulse> {
     readAll<Msg>((from, to) =>
       admin
         .from('messages')
-        .select('id, conversation_id, sender_id, body, created_at')
+        .select('id, conversation_id, sender_id, body, created_at, has_contact_info')
         .gte('created_at', since)
         .order('created_at')
         .range(from, to) as unknown as PromiseLike<{ data: Msg[] | null; error: unknown }>
@@ -187,6 +189,7 @@ export async function loadMessagePulse(days: StatRange): Promise<MessagePulse> {
     daily,
     users,
     waiting,
+    contactShared: messages.filter((m) => m.has_contact_info).reverse().map(summary),
     recent: messages.slice(-25).reverse().map(summary)
   };
 }

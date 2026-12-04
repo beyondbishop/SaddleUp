@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { CONTACT_HIDDEN_NOTE, CONTACT_WARNING, HIDDEN_TOKEN, hasContactInfo } from '@/lib/contact-info';
 import { useRouter } from 'next/navigation';
 import { alertRecipient } from '@/components/InquiryBox';
 import Avatar from '@/components/Avatar';
@@ -157,6 +158,7 @@ export default function MessageThread({
             </p>
           )}
           <p className="text-[0.95rem] text-saddle-ink whitespace-pre-wrap break-words">{m.body}</p>
+          {m.body.includes(HIDDEN_TOKEN) && <p className="text-xs text-saddle-muted mt-0.5">{CONTACT_HIDDEN_NOTE}</p>}
         </div>
       </div>
     );
@@ -234,6 +236,9 @@ export default function MessageThread({
           aria-label={`Message ${other.name}`}
           className="w-full border border-saddle-line rounded-lg p-3 text-sm resize-none bg-white"
         />
+        {hasContactInfo(body) && (
+          <p role="status" className="text-xs text-saddle-ink bg-saddle-sand border border-saddle-line rounded p-2">{CONTACT_WARNING}</p>
+        )}
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-saddle-faint hidden sm:inline">Enter to send · Shift+Enter for a new line</span>

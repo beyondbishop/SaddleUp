@@ -8,7 +8,7 @@ export default function TermsPage() {
       <h1 className="text-2xl font-bold text-saddle-brown mb-2">Terms of Service</h1>
       <p className="text-sm text-gray-500 mb-6">
         {/* Draft wording: have a lawyer review this before relying on it. */}
-        Last updated November 6, 2026
+        Last updated December 4, 2026
       </p>
 
       <h2 className="font-semibold mt-6 mb-2">1. What SaddleUp Is</h2>
@@ -39,27 +39,37 @@ export default function TermsPage() {
         platform and, where a sale has occurred, a refund to the buyer.
       </p>
 
-      <h2 className="font-semibold mt-6 mb-2">4. Prohibited Listings</h2>
+      <h2 id="keep-sales-on-saddleup" className="font-semibold mt-6 mb-2 scroll-mt-6">4. Keep Sales on SaddleUp</h2>
+      <p>
+        When a buyer and seller find each other through SaddleUp, the sale goes through SaddleUp.
+        Sellers may not ask buyers to pay outside the site, and members may not share phone numbers,
+        email addresses or other contact details in messages to arrange a sale elsewhere. SaddleUp
+        hides contact details in messages. Sales made outside SaddleUp aren&apos;t covered by the
+        inspection window or payment protection, and SaddleUp may remove listings or suspend accounts
+        that move sales off the site.
+      </p>
+
+      <h2 className="font-semibold mt-6 mb-2">5. Prohibited Listings</h2>
       <p>
         Counterfeit or misrepresented brand-name saddles are strictly prohibited. SaddleUp
         reserves the right to remove any listing and suspend any account at its discretion.
       </p>
 
-      <h2 className="font-semibold mt-6 mb-2">5. Limitation of Liability</h2>
+      <h2 className="font-semibold mt-6 mb-2">6. Limitation of Liability</h2>
       <p>
         SaddleUp is not responsible for the fit, safety, or suitability of any saddle for any
         horse or rider. Buyers are strongly encouraged to have any saddle professionally
         fit-checked after purchase.
       </p>
 
-      <h2 className="font-semibold mt-6 mb-2">6. Taxes</h2>
+      <h2 className="font-semibold mt-6 mb-2">7. Taxes</h2>
       <p>
         Depending on your state, SaddleUp may be required to collect and remit sales tax as a
         marketplace facilitator. Sellers remain responsible for any income tax obligations
         arising from sales made through the platform.
       </p>
 
-      <h2 id="text-messages" className="font-semibold mt-6 mb-2 scroll-mt-6">7. Text Message Alerts</h2>
+      <h2 id="text-messages" className="font-semibold mt-6 mb-2 scroll-mt-6">8. Text Message Alerts</h2>
       <p>
         SaddleUp Alerts is an optional text message program. If you add your cell phone, confirm it with a code, and
         tick the box agreeing to texts on your profile page, we text you when a buyer or seller messages you about a
