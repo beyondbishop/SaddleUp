@@ -63,7 +63,9 @@ export default function MessageThread({
   otherIsSaddleUp,
   saddles,
   initialMessages,
-  defaultConversationId
+  defaultConversationId,
+  readOnly = false,
+  backHref = '/messages'
 }: {
   other: Person;
   me: Person;
@@ -72,6 +74,9 @@ export default function MessageThread({
   saddles: InboxSaddle[];
   initialMessages: InboxMessage[];
   defaultConversationId: string;
+  /** Admins reading someone else's inbox: no reply box, and "You" is that person. */
+  readOnly?: boolean;
+  backHref?: string;
 }) {
   const supabase = createClient();
   const router = useRouter();
@@ -147,7 +152,7 @@ export default function MessageThread({
         <div className="min-w-0 flex-1">
           {newRun && (
             <p className="text-sm">
-              <span className="font-semibold text-saddle-ink">{mine ? 'You' : who.name}</span>
+              <span className="font-semibold text-saddle-ink">{mine && !readOnly ? 'You' : who.name}</span>
               <span className="text-saddle-muted"> · {time(m.created_at)}</span>
             </p>
           )}
@@ -163,7 +168,7 @@ export default function MessageThread({
   return (
     <div className="flex flex-col flex-1 min-h-0">
       <header className="flex items-center gap-3 px-4 py-3 border-b border-saddle-line">
-        <Link href="/messages" className="md:hidden text-saddle-brown text-xl px-1" aria-label="Back to all messages">
+        <Link href={backHref} className="md:hidden text-saddle-brown text-xl px-1" aria-label="Back to all messages">
           ‹
         </Link>
         <Avatar url={other.avatarUrl} initials={other.initials} size={44} />
@@ -187,6 +192,11 @@ export default function MessageThread({
         {items.length ? items : <p className="py-8 text-sm text-saddle-muted">No messages yet. Say hello below.</p>}
       </div>
 
+      {readOnly ? (
+        <p className="border-t border-saddle-line p-3 text-xs text-saddle-muted bg-saddle-paper">
+          Read-only: you&apos;re viewing {me.name}&apos;s messages. Replies can&apos;t be sent from here.
+        </p>
+      ) : (
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -236,6 +246,7 @@ export default function MessageThread({
           </button>
         </div>
       </form>
+      )}
     </div>
   );
 }

@@ -7,17 +7,22 @@ export default function InboxShell({
   threads,
   userId,
   activeOtherId,
-  children
+  children,
+  hrefFor = (conversationId) => `/messages/${conversationId}`,
+  heading = 'Messages'
 }: {
   threads: InboxThread[];
   userId: string;
   activeOtherId: string | null;
   children: React.ReactNode;
+  /** Where a thread links to (admins reading someone's inbox use their own pages). */
+  hrefFor?: (conversationId: string) => string;
+  heading?: string | null;
 }) {
   const now = new Date();
   return (
     <div className="py-6">
-      <h1 className={`text-2xl font-bold text-saddle-brown mb-4 ${activeOtherId ? 'hidden md:block' : ''}`}>Messages</h1>
+      {heading && <h1 className={`text-2xl font-bold text-saddle-brown mb-4 ${activeOtherId ? 'hidden md:block' : ''}`}>{heading}</h1>}
       <div className="bg-white border border-saddle-line rounded-lg overflow-hidden md:grid md:grid-cols-[minmax(16rem,22rem)_1fr] md:h-[calc(100vh-14rem)] md:min-h-[32rem]">
         <nav aria-label="Conversations" className={`md:border-r border-saddle-line md:overflow-y-auto ${activeOtherId ? 'hidden md:block' : ''}`}>
           {threads.length === 0 ? (
@@ -33,7 +38,7 @@ export default function InboxShell({
                 return (
                   <li key={t.otherId} className="border-b border-saddle-line last:border-b-0">
                     <Link
-                      href={`/messages/${t.latestConversationId}`}
+                      href={hrefFor(t.latestConversationId)}
                       aria-current={active ? 'page' : undefined}
                       className={`flex gap-3 p-4 border-l-4 transition-colors ${
                         active ? 'bg-saddle-sand border-saddle-green' : 'border-transparent hover:bg-saddle-cream'
