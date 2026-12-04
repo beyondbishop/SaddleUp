@@ -20,7 +20,18 @@ export default function AccountMenu({ isAdmin, isImporter = false, pendingCount 
 }) {
   const total = counts.messages + counts.toShip + counts.toInspect + (isAdmin ? pendingCount : 0);
   const [open, setOpen] = useState(false);
+  // Which way the menu opens. On phones the nav wraps and the avatar can sit at the left edge,
+  // where a right-aligned menu runs off screen, so pick the side with room when it opens.
+  const [alignLeft, setAlignLeft] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  function toggle() {
+    if (!open && ref.current) {
+      const MENU_WIDTH = 224; // w-56
+      setAlignLeft(ref.current.getBoundingClientRect().right < MENU_WIDTH + 8);
+    }
+    setOpen((o) => !o);
+  }
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -33,7 +44,7 @@ export default function AccountMenu({ isAdmin, isImporter = false, pendingCount 
   return (
     <div className="relative" ref={ref}>
       <button
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-expanded={open}
         aria-label={`Your account${total ? `, ${total} notification${total === 1 ? '' : 's'}` : ''}`}
         className="relative block rounded-full ring-1 ring-saddle-tan-line hover:ring-2 hover:ring-saddle-brown transition-shadow"
@@ -52,7 +63,7 @@ export default function AccountMenu({ isAdmin, isImporter = false, pendingCount 
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('a')) setOpen(false);
           }}
-          className="absolute right-0 mt-2 w-56 bg-saddle-paper border border-saddle-line rounded-lg shadow-lg py-1 z-50 text-saddle-ink"
+          className={`absolute ${alignLeft ? 'left-0' : 'right-0'} mt-2 w-56 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] overflow-y-auto bg-saddle-paper border border-saddle-line rounded-lg shadow-lg py-1 z-50 text-saddle-ink`}
         >
           <div className={heading}>Selling</div>
           <Link href="/dashboard" className={item}>My listings</Link>
