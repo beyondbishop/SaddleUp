@@ -117,6 +117,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: {
                     {frozen.has(p.id) && <span className="ml-2 align-middle text-[10px] font-mono uppercase tracking-wider bg-red-50 text-red-800 border border-red-200 rounded px-1.5 py-0.5">Frozen</span>}
                   </p>
                   <p className="text-gray-600 break-all">{p.email}</p>
+                  <Link href={`/admin/users/${p.id}`} className="inline-block mt-1 text-xs font-semibold text-saddle-brown underline">View as {(p.full_name || 'them').split(' ')[0]} →</Link>
                   {p.phone && <p className="text-gray-500">{p.phone}</p>}
                   <p className="text-xs mt-1">
                     {(p as any).member_intent
