@@ -8,8 +8,9 @@ import { refreshSellerPayoutStatus } from '@/lib/stripe-connect';
 import { avatarUrlFor } from '@/lib/avatar';
 import { SELLER_FEE_CAP_DOLLARS, SELLER_KEEPS_PERCENT } from '@/lib/fees';
 import { orderStage, publicSaleLabel } from '@/lib/order-rules';
+import { sendPayoutEmailOnce } from '@/lib/payout-emails';
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams?: { connect?: string } }) {
   const supabase = createClient();
   const {
     data: { user }
@@ -23,6 +24,9 @@ export default async function DashboardPage() {
   // made in test mode can't be paid live, and needs the "Set up payouts" button again.
   const payoutsReady = !!profile?.stripe_connect_account_id && (await refreshSellerPayoutStatus(user.id));
   const payoutsStarted = !!profile?.stripe_connect_account_id;
+  // Back from Stripe's payout form (?connect=complete): confirm it, on screen and by email.
+  const justFinishedSetup = searchParams?.connect === 'complete' && payoutsStarted;
+  if (justFinishedSetup) await sendPayoutEmailOnce(user.id, payoutsReady ? 'ready' : 'received');
   const { data: listings } = await supabase
     .from('listings')
     .select('*, brands(name)')
@@ -82,7 +86,27 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {!payoutsReady && (
+      {justFinishedSetup && payoutsReady && (
+        <div className="bg-green-50 border border-green-300 rounded-lg p-4 mb-6">
+          <p className="font-semibold text-green-900">You’re all set to get paid.</p>
+          <p className="text-sm text-green-900 mt-1">
+            Stripe approved your payout details, so buyers can now check out on your saddles. When one sells, we send your
+            money to your bank after the buyer’s 5-day inspection. We’ve emailed you a confirmation.
+          </p>
+        </div>
+      )}
+
+      {justFinishedSetup && !payoutsReady && (
+        <div className="bg-blue-50 border border-blue-300 rounded-lg p-4 mb-6">
+          <p className="font-semibold text-blue-900">We got your payout details.</p>
+          <p className="text-sm text-blue-900 mt-1">
+            Stripe is reviewing them now. That usually takes a few minutes, occasionally a day or two. You don’t need to do
+            anything else: we’ll email you as soon as you’re approved.
+          </p>
+        </div>
+      )}
+
+      {!payoutsReady && !justFinishedSetup && (
         <div className="bg-yellow-50 border border-yellow-300 rounded-lg p-4 mb-6 flex items-center justify-between gap-4">
           <p className="text-sm">
             {payoutsStarted

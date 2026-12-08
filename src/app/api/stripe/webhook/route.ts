@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/server';
 import Stripe from 'stripe';
 import { voidRewardForRefund } from '@/lib/rewards';
 import { addBusinessDays, BUYER_TERMS_VERSION, DISPATCH_BUSINESS_DAYS, PICKUP_BUSINESS_DAYS, logOrderEvent } from '@/lib/orders';
+import { refreshSellerPayoutStatus } from '@/lib/stripe-connect';
 
 // Stripe requires the raw body to verify the webhook signature, so this
 // route must NOT run through Next's default JSON body parsing.
@@ -39,11 +40,14 @@ export async function POST(req: Request) {
         break;
       case 'account.updated': {
         const account = event.data.object as Stripe.Account;
-        await createAdminClient()
+        const { data: seller } = await createAdminClient()
           .from('profiles')
-          // Sellers only receive transfers, so "ready" means the transfers capability is active.
-          .update({ stripe_connect_onboarded: account.capabilities?.transfers === 'active' })
-          .eq('stripe_connect_account_id', account.id);
+          .select('id')
+          .eq('stripe_connect_account_id', account.id)
+          .maybeSingle();
+        // Re-check with Stripe (sellers are v2 recipient accounts) and save it; when a seller has
+        // just been approved this also sends their "you're all set" email.
+        if (seller) await refreshSellerPayoutStatus(seller.id);
         break;
       }
     }
