@@ -6,6 +6,7 @@ import { syncOpenShipments } from '@/lib/shipment-sync';
 import { sendDailyReminders } from '@/lib/reminders';
 import { refreshStalePriceRanges } from '@/lib/listing-price-range';
 import { sendMissedWelcomes } from '@/lib/welcome';
+import { refreshSellerPayoutStatus } from '@/lib/stripe-connect';
 
 // Daily: pay sellers whose buyer confirmed receipt or whose inspection window (which starts at
 // confirmed delivery) has ended, and free saddles left reserved by abandoned checkouts.
@@ -67,7 +68,21 @@ export async function GET(req: Request) {
     return 0;
   });
 
+  // Sellers still waiting on Stripe's review: check again, which emails them once approved.
+  // Backup for a missed account.updated webhook. A small batch keeps this inside the time limit.
+  let sellersApproved = 0;
+  const { data: pendingSellers } = await admin
+    .from('profiles')
+    .select('id')
+    .not('stripe_connect_account_id', 'is', null)
+    .eq('stripe_connect_onboarded', false)
+    .limit(20);
+  for (const s of pendingSellers ?? []) {
+    if (await refreshSellerPayoutStatus(s.id).catch(() => false)) sellersApproved++;
+  }
+
   return NextResponse.json({
+    sellersApproved,
     welcomesSent,
     priceRangesUpdated,
     shipmentsChecked,

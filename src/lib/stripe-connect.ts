@@ -10,6 +10,7 @@
 import { createAdminClient } from '@/lib/supabase/server';
 import { STRIPE_SECRET_KEY } from '@/lib/stripe';
 import { SITE_URL } from '@/lib/site';
+import { sendPayoutEmailOnce } from '@/lib/payout-emails';
 
 const STRIPE_V2_VERSION = '2026-10-28.endive';
 
@@ -148,6 +149,8 @@ export async function refreshSellerPayoutStatus(userId: string) {
   }
   if (ready !== !!profile.stripe_connect_onboarded) {
     await admin.from('profiles').update({ stripe_connect_onboarded: ready }).eq('id', userId);
+    // Just approved: tell the seller they're good to go (once per payout account).
+    if (ready) await sendPayoutEmailOnce(userId, 'ready');
   }
   return ready;
 }
