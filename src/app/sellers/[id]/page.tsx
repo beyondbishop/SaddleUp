@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
 import SaddleCard from '@/components/SaddleCard';
@@ -6,6 +7,29 @@ import Avatar from '@/components/Avatar';
 import { getSellerFace } from '@/lib/avatar';
 import { isUuid } from '@/lib/lists-server';
 import { sellerRating } from '@/lib/reviews';
+
+// Gives each seller page its own title and tells Google which address is the real one.
+// Sellers with nothing for sale are kept out of search, like empty brand pages.
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const seller = isUuid(params.id) ? await getSellerFace(params.id) : null;
+  if (!seller) return {};
+  const supabase = createClient();
+  const { count } = await supabase
+    .from('listings')
+    .select('id', { count: 'exact', head: true })
+    .eq('seller_id', params.id)
+    .eq('status', 'active');
+  const n = count ?? 0;
+  const named = seller.firstName !== 'The seller';
+  return {
+    title: named ? `${seller.firstName}'s Saddles — Used Saddles for Sale` : 'Seller Profile — Used Saddles for Sale',
+    description: n
+      ? `Shop ${n} used saddle${n === 1 ? '' : 's'} from ${seller.firstName}, a SaddleUp seller since ${new Date(seller.memberSince).getFullYear()}. See buyer reviews, seat sizes, tree widths and condition.`
+      : `${seller.firstName} has sold saddles on SaddleUp since ${new Date(seller.memberSince).getFullYear()}. See buyer reviews and browse used saddles for sale.`,
+    alternates: { canonical: `/sellers/${params.id}` },
+    robots: n ? undefined : { index: false, follow: true }
+  };
+}
 
 export default async function SellerProfilePage({ params }: { params: { id: string } }) {
   const supabase = createClient();
