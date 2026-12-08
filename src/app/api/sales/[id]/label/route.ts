@@ -1,10 +1,12 @@
 // POST /api/sales/<order id>/label { from: { name, street1, street2?, city, state, zip, phone } }
-//   Seller buys the outbound label (SaddleUp's Shippo account pays; the buyer paid shipping at
+//   Seller buys the outbound label (SaddleUp's ShipStation or Shippo account pays; the buyer paid shipping at
 //   checkout). Signature on delivery and insurance for the full sale price. One label per order.
 // GET  /api/sales/<order id>/label   -> { url } for the label PDF (seller or admin only)
 import { NextResponse } from 'next/server';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
-import { buyLabel, parcelFor, shippoConfigured, type Address } from '@/lib/shippo';
+import { buyLabel, parcelFor, shippingConfigured, shippingProvider, type Address } from '@/lib/shipping';
+import { carrierCode, registerTrack, shippoConfigured } from '@/lib/shippo';
+import { syncShipment } from '@/lib/shipment-sync';
 import { logOrderEvent } from '@/lib/orders';
 import { isUuid } from '@/lib/lists-server';
 import { getViewer } from '@/lib/roles';
@@ -13,7 +15,7 @@ const err = (error: string, status = 400) => NextResponse.json({ error }, { stat
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: Request, { params }: { params: { id: string } }) {
-  if (!shippoConfigured()) return err('Shipping labels are unavailable right now.', 503);
+  if (!shippingConfigured()) return err('Shipping labels are unavailable right now.', 503);
   const {
     data: { user }
   } = await createClient().auth.getUser();
@@ -64,7 +66,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     return err(`The label couldn’t be created: ${e?.message ?? 'carrier error'}`, 502);
   }
 
-  const { error: insertError } = await admin.from('shipments').insert({
+  // source 'shippo_label' means "label bought through SaddleUp" (Shippo or ShipStation).
+  const { data: saved, error: insertError } = await admin.from('shipments').insert({
     order_id: order.id,
     direction: 'outbound',
     source: 'shippo_label',
@@ -79,11 +82,23 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     shippo_shipment_id: label.shipmentId,
     shippo_transaction_id: label.transactionId,
     status: 'label_created'
-  });
+  }).select('id').single();
   if (insertError) {
     // The label exists at Shippo but we couldn't record it: flag loudly so it isn't bought twice.
     console.error(`LABEL BOUGHT BUT NOT RECORDED for order ${order.id}: ${label.transactionId}`, insertError);
     return err('The label was created but couldn’t be saved. Please contact SaddleUp before trying again.', 500);
+  }
+
+  // Shippo follows its own labels automatically; a ShipStation label's tracking number is
+  // registered with Shippo so deliveries still start the 5-day trial. The daily check retries.
+  const code = carrierCode(label.carrier);
+  if (shippingProvider() === 'shipstation' && shippoConfigured() && code) {
+    try {
+      await registerTrack(code, label.trackingNumber, order.id);
+      await syncShipment(saved.id);
+    } catch (e) {
+      console.error(`Could not start tracking for order ${order.id}`, e);
+    }
   }
 
   // Remember the ship-from address for next time, and keep a copy on the order for tracking.

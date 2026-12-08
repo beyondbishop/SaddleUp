@@ -6,7 +6,7 @@ import { formatDeadline, isPickup, orderStage } from '@/lib/order-rules';
 import PickupHandover from '@/components/orders/PickupHandover';
 import TrackingForm from '@/components/orders/TrackingForm';
 import LabelForm from '@/components/orders/LabelForm';
-import { shippoConfigured } from '@/lib/shippo';
+import { shippingConfigured } from '@/lib/shipping';
 import { createAdminClient } from '@/lib/supabase/server';
 import ReviewForm from '@/components/ReviewForm';
 import { GOOGLE_REVIEW_URL, saleIsFinal } from '@/lib/reviews';
@@ -48,7 +48,7 @@ export default async function SaleDetailPage({ params }: { params: { id: string 
     .maybeSingle();
   const shipment = shipments?.[0];
   const labelWaiting = shipment?.source === 'shippo_label' && !shipment.accepted_at;
-  const canLabel = shippoConfigured() && !!(order.ship_to as any)?.street1;
+  const canLabel = shippingConfigured() && !!(order.ship_to as any)?.street1;
   const pickup = isPickup(order);
   const buyerContact = pickup ? ((order.ship_to as { name?: string; phone?: string | null; email?: string | null } | null) ?? null) : null;
 
