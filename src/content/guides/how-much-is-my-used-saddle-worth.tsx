@@ -259,14 +259,14 @@ function Body() {
         note="Asking prices at Highline Tack, Aiken Tack Exchange, Farm House Tack and Olson’s, September 2026. Ponies and demos excluded."
       />
       <P>
-        Put simply, a premium saddle loses about half its value in the first five years, roughly 10% of the new price a
-        year. After that it slows right down: the next seven years take only about another $1,400, or around $200 a
+        Put simply, a premium saddle loses about half its value in the first five years, and most of that drop comes
+        early: a two-year-old saddle already asks little more than half its new price. After that it slows right down: the next seven years take only about another $1,400, or around $200 a
         year. A three- to five-year-old CWD, Devoucoux or Butet asks about 50% to 55% of what it cost new.
       </P>
       <P>
         What that means for you: if you&apos;re buying, a saddle in the five- to ten-year range is where your money goes
         furthest, because the steep part of the curve is already behind it. If you&apos;re selling a newer saddle,
-        sooner is better; each year you wait in the first five costs you real money.
+        don&apos;t expect much more than half of what you paid, even if it barely looks used.
       </P>
       <H3>Does any brand hold its value better?</H3>
       <P>
