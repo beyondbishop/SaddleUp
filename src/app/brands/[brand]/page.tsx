@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: { params: { brand: string } }
     title: content?.metaTitle ?? `Used ${found.brand.name} Saddles for Sale`,
     description: content?.metaDescription ?? introFor(found.brand.name),
     alternates: { canonical: brandPath(found.brand.slug) },
-    robots: found.listings.length ? undefined : { index: false, follow: true }
+    // An empty brand page is thin unless it has written content (prices, stamp guide, FAQs).
+    robots: found.listings.length || content ? undefined : { index: false, follow: true }
   };
 }
 

@@ -319,4 +319,237 @@ const antares: BrandContent = {
   }
 };
 
-export const BRAND_CONTENT: Record<string, BrandContent> = { cwd, devoucoux, antares };
+const voltaire: BrandContent = {
+  metaTitle: 'Used Voltaire Saddles for Sale: Prices, Models & Stamp Guide',
+  metaDescription:
+    'Used Voltaire Design saddles for sale, with real sale prices (the highest of the French brands), Palm Beach and Stuttgart values, and how to read a Voltaire stamp.',
+  intro:
+    'Voltaire Design has the highest used prices of the big French brands, with a median sale of about $3,250. Below are the saddles for sale now, what each model sells for, and how to read the stamp.',
+  faqs: [
+    {
+      q: 'How much is a used Voltaire saddle worth?',
+      a: 'Across 263 completed sales on TackTack, used Voltaire Design saddles sold for a median of $3,250, and the middle half sold between $2,700 and $3,950. That is the highest median of the major French brands.'
+    },
+    {
+      q: 'Which Voltaire model holds its value best?',
+      a: 'The Palm Beach and Stuttgart both sell for a median of about $3,500. The Lexington sells for about $3,100 and the Adelaide for about $2,600. The Palm Beach is by far the most traded Voltaire, with 128 sales.'
+    },
+    {
+      q: 'How do I tell what year my Voltaire was made?',
+      a: 'On a stamp like "462 15 17 3AA M/M 15", the first number (462) is the saddle’s reference number and the second (15) is the year, 2015. Voltaire puts the reference number before the year, the opposite of CWD.'
+    },
+    {
+      q: 'What does M/M mean on a Voltaire stamp?',
+      a: 'M/M is a medium tree. Codes like PRO refer to Voltaire’s Pro panels, and letter-number codes such as B10 or D10 usually note panel adjustments. A Voltaire rep can confirm the original specs from the stamp.'
+    }
+  ],
+  Body: function VoltaireBody() {
+    return (
+      <>
+        <H2 id="prices">What a used Voltaire sells for</H2>
+        <P>
+          Across 263 completed sales on TackTack since 2021, used Voltaire Design saddles sold for a median of $3,250, with
+          the middle half between $2,700 and $3,950. That&apos;s several hundred dollars above CWD, Devoucoux and Antares.
+        </P>
+        <PriceTable
+          rows={[
+            ['Palm Beach', 3500, '128'],
+            ['Stuttgart', 3500, '41'],
+            ['Lexington', 3100, '16'],
+            ['Adelaide', 2595, '11']
+          ]}
+        />
+        <P>
+          Seat size moves the price less than you&apos;d expect: most sizes from 16.5&quot; to 18.5&quot; sell for $3,100
+          to $3,500. The yearly median has stayed between $3,000 and $3,600 since 2021.
+        </P>
+        <H3>Does a Voltaire really hold its value better?</H3>
+        <P>
+          On sale prices, yes, but with a catch on age. Young Voltaires ask a few hundred dollars more than a CWD or
+          Devoucoux of the same age, and that premium has mostly disappeared by about year six. Voltaire&apos;s edge is
+          strongest on newer saddles, especially the Palm Beach.
+        </P>
+
+        <H2 id="stamp">How to read a Voltaire stamp</H2>
+        <Stamp
+          code="462 15 17 3AA M/M 15"
+          parts={[
+            ['462', 'The saddle’s own reference number'],
+            ['15', 'Year made (2015)'],
+            ['17', 'Seat size in inches'],
+            ['3AA', 'Flap: the number is the length (0 to 5); A is forward, AA extra forward'],
+            ['M/M', 'Tree width: M/M is medium'],
+            ['15', 'Panel configuration code']
+          ]}
+        />
+        <P>
+          The layout shifts a little from year to year and with how much the saddle was customized, so you may also see PRO
+          (Pro panels) or codes like B10 and D10, which usually note panel adjustments. If anything is unclear, send the
+          full stamp to a Voltaire rep.
+        </P>
+
+        <ShoppingTips brand="Voltaire" />
+        <SourceNote />
+      </>
+    );
+  }
+};
+
+const butet: BrandContent = {
+  metaTitle: 'Used Butet Saddles for Sale: Prices, Seat Styles & Stamp Guide',
+  metaDescription:
+    'Used Butet saddles for sale, with real sale prices by seat style and size, how Butet prices have climbed since 2021, and how to read a Butet stamp.',
+  intro:
+    'Used Butet saddles sell for a median of about $2,500, and prices have jumped since 2024, from a $2,300 median to $3,400 in 2026. Below are the saddles for sale now, what they sell for, and how to read a Butet stamp.',
+  faqs: [
+    {
+      q: 'How much is a used Butet saddle worth?',
+      a: 'Across 221 completed sales on TackTack, used Butet saddles sold for a median of $2,500, and the middle half sold between $1,700 and $3,350. Prices have risen recently: the median sale was $2,200 in 2021 and $3,400 in 2026.'
+    },
+    {
+      q: 'What do P, M and L seat mean on a Butet?',
+      a: 'They are Butet’s seat styles, stamped as a letter. On TackTack, L-seat Butets sold for a median of about $3,000, P-seat for about $2,900 and M-seat for about $2,800.'
+    },
+    {
+      q: 'How do I tell what year my Butet was made?',
+      a: 'On a stamp like "2.5 L 17 23 S DF MOS 22 0974", the 22 near the end is the year (2022) and 0974 is the saddle’s reference number.'
+    },
+    {
+      q: 'Is the tree width on a Butet stamp?',
+      a: 'Usually, yes. In "2.5 L 17 23 S DF MOS 22 0974", the 23 is the seat width and the S is the tree width. Still measure the tree points yourself, since panels can be customized.'
+    }
+  ],
+  Body: function ButetBody() {
+    return (
+      <>
+        <H2 id="prices">What a used Butet sells for</H2>
+        <P>
+          Across 221 completed sales on TackTack since 2021, used Butet saddles sold for a median of $2,500, with the
+          middle half between $1,700 and $3,350. That wide range is mostly age and seat size.
+        </P>
+        <PriceTable
+          first="Seat style"
+          rows={[
+            ['L seat', 3000, '36'],
+            ['P seat', 2900, '61'],
+            ['M seat', 2800, '29']
+          ]}
+        />
+        <P>
+          Butet is the one French brand whose used prices have clearly been rising. The median sale went from $2,200 in
+          2021 to $2,900 in 2025 and $3,400 so far in 2026. If you&apos;ve been holding off on selling a Butet, prices are
+          on your side right now.
+        </P>
+        <P>
+          The 17.5&quot; seat sells best, at a median of about $2,650; 17&quot; and 18&quot; seats sell for about $2,200 to
+          $2,300. Butets also lose value like other French saddles: a three- to five-year-old Butet asks about half of what
+          it cost new.
+        </P>
+
+        <H2 id="stamp">How to read a Butet stamp</H2>
+        <Stamp
+          code="2.5 L 17 23 S DF MOS 22 0974"
+          parts={[
+            ['2.5', 'Flap'],
+            ['L', 'Seat style (P, M or L)'],
+            ['17', 'Seat size in inches'],
+            ['23', 'Seat width'],
+            ['S', 'Tree width'],
+            ['DF', 'Panel modification (Butet panels are fully customizable)'],
+            ['MOS', 'Soft panel'],
+            ['22', 'Year made (2022)'],
+            ['0974', 'The saddle’s own reference number']
+          ]}
+        />
+        <P>
+          Because Butet panels are built to order, two Butets with the same seat and tree can fit a horse differently.
+          Check the panel codes and ask the seller whether the saddle has been reflocked or changed since.
+        </P>
+
+        <ShoppingTips brand="Butet" />
+        <SourceNote />
+      </>
+    );
+  }
+};
+
+const stubben: BrandContent = {
+  metaTitle: 'Used Stubben Saddles for Sale: Prices, Tree Sizes & Serial Numbers',
+  metaDescription:
+    'Used Stubben saddles for sale, with real sale prices by seat size, how to find the tree width in centimeters, and how to look up a Stubben serial number.',
+  intro:
+    'Used Stubben saddles sell for a median of about $1,500, but the range is huge, from a few hundred dollars to over $2,000. Below are the saddles for sale now, what decides the price, and how to read a Stubben serial number.',
+  faqs: [
+    {
+      q: 'How much is a used Stubben saddle worth?',
+      a: 'Across 148 completed sales on TackTack, used Stubben saddles sold for a median of $1,500, and the middle half sold between $600 and $2,395. Age and model explain most of that range: Stubben has been making saddles for generations, and older ones sell for much less.'
+    },
+    {
+      q: 'Where is the tree width on a Stubben?',
+      a: 'Look on the off-side (right) billet guard. The serial number is there, and the tree width is usually a number between 27 and 32 on its own line below it. That number is the tree width in centimeters.'
+    },
+    {
+      q: 'How do I find out what year my Stubben was made?',
+      a: 'You can’t read the year from the number yourself. Send the serial number to Stübben: their directory lists the model, year, tree width and seat size, and saddles made in 2000 or later are sure to be in it.'
+    },
+    {
+      q: 'What seat size Stubben sells best?',
+      a: 'The 17.5" seat is the most traded and sells for a median of about $1,900. A 17" sells for about $1,200 and a 16.5" for about $750.'
+    }
+  ],
+  Body: function StubbenBody() {
+    return (
+      <>
+        <H2 id="prices">What a used Stubben sells for</H2>
+        <P>
+          Across 148 completed sales on TackTack since 2021, used Stubben saddles sold for a median of $1,500, with the
+          middle half between $600 and $2,395. That&apos;s a far wider spread than the French brands, because used Stubbens
+          range from current models to saddles that are decades old.
+        </P>
+        <PriceTable
+          first="Seat size"
+          rows={[
+            ['17.5"', 1895, '60'],
+            ['18"', 1600, '33'],
+            ['17"', 1200, '30'],
+            ['16.5"', 750, '12']
+          ]}
+        />
+        <P>
+          Seat size matters more for Stubben than for most brands: a 17.5&quot; sells for more than twice what a
+          16.5&quot; does. The year matters most of all, so find it out before you price or buy.
+        </P>
+
+        <H2 id="serial">How to read a Stubben serial number</H2>
+        <P>
+          Stubben doesn&apos;t use a code you can decode yourself the way the French brands do. Here&apos;s what you can find:
+        </P>
+        <UL>
+          <li>
+            <strong>Where:</strong> the serial number is on the off-side (right) billet guard, under the flap.
+          </li>
+          <li>
+            <strong>Tree width:</strong> a number on its own line below the serial, usually between 27 and 32. It&apos;s the
+            tree width in centimeters; a 32 is wide for Stubben.
+          </li>
+          <li>
+            <strong>Year and model:</strong> send the serial number to Stübben. Their directory lists the model, year, tree
+            width and seat size, and any saddle made in 2000 or later is sure to be in it.
+          </li>
+        </UL>
+
+        <ShoppingTips brand="Stubben" />
+        <SourceNote />
+      </>
+    );
+  }
+};
+
+export const BRAND_CONTENT: Record<string, BrandContent> = {
+  cwd,
+  devoucoux,
+  antares,
+  'voltaire-design': voltaire,
+  butet,
+  stubben
+};
