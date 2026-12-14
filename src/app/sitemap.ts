@@ -4,6 +4,7 @@ import { SITE_URL, brandPath, disciplinePath, seatPath, treePath } from '@/lib/s
 import type { Discipline, TreeWidth } from '@/lib/types';
 import { GUIDES } from '@/content/guides';
 import { FOR_SALE } from '@/lib/search';
+import { BRAND_CONTENT } from '@/content/brands';
 
 // Served at /sitemap.xml and rebuilt at most hourly. Lists every public page search engines
 // should know about: core pages, each listing shoppers can see (live or unclaimed-but-showing), and the discipline/brand landing pages that
@@ -62,6 +63,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       brands.set(brandSlug, updated);
     }
   }
+
+  // Brand pages with written content stay in the sitemap even when nothing is listed.
+  for (const slug of Object.keys(BRAND_CONTENT)) if (!brands.has(slug)) brands.set(slug, now);
 
   return [
     ...core,
