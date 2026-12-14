@@ -13,6 +13,7 @@ import type { Discipline } from '@/lib/types';
 import { memberZip, placeForZip } from '@/lib/distance';
 import { readPrefs } from '@/lib/notification-prefs';
 import { MESSAGE_SMS_CONSENT_FROM, SMS_CONSENT_TEXT, emailConfigured, verifyConfigured } from '@/lib/messaging';
+import { TEXTS_LIVE } from '@/lib/texts';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Your profile', robots: { index: false } };
@@ -71,7 +72,7 @@ export default async function ProfilePage() {
             To change it, <a href="mailto:danielle@saddleup.me" className="underline">email me</a> and I’ll update it for you.
           </p>
         </div>
-        <PhoneField initialPhone={p?.phone ?? null} verified={!!p?.phone_verified_at} />
+        {TEXTS_LIVE && <PhoneField initialPhone={p?.phone ?? null} verified={!!p?.phone_verified_at} />}
         <HomeZipField initialZip={zip} place={zip ? placeForZip(zip) : null} />
       </section>
 
@@ -83,8 +84,9 @@ export default async function ProfilePage() {
           </p>
           {!emailConfigured() && <p className="text-xs text-saddle-muted">Email sending is being set up.</p>}
         </div>
-        <NotificationPrefs initial={prefs} textsOn={textsOn} messageTextsAllowed={messageTextsAllowed} />
+        <NotificationPrefs initial={prefs} textsOn={textsOn} messageTextsAllowed={messageTextsAllowed} showTexts={TEXTS_LIVE} />
 
+        {TEXTS_LIVE && (
         <div className="border-t border-saddle-line pt-4 space-y-3">
           <h3 className="font-semibold">Text messages</h3>
           <TextSettings
@@ -97,6 +99,7 @@ export default async function ProfilePage() {
             consentText={SMS_CONSENT_TEXT}
           />
         </div>
+        )}
       </section>
     </div>
   );

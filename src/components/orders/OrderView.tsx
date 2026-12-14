@@ -1,3 +1,4 @@
+import { TEXTS_LIVE } from '@/lib/texts';
 import { EVENT_LABELS, ISSUE_REASONS, formatDeadline, isPickup, orderStage } from '@/lib/order-rules';
 import { TREE_WIDTH_LABELS, type TreeWidth } from '@/lib/types';
 import OrderProgress from '@/components/orders/OrderProgress';
@@ -111,7 +112,7 @@ export default function OrderView({ order, events, role }: { order: any; events:
 
       {role !== 'admin' && (
         <p className="text-xs text-gray-600">
-          We email you at each step. <a href="/account/profile#notifications" className="underline">Get text updates too</a>
+          We email you at each step.{TEXTS_LIVE && <> <a href="/account/profile#notifications" className="underline">Get text updates too</a></>}
         </p>
       )}
 

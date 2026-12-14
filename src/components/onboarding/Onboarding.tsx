@@ -6,6 +6,7 @@ import HeadshotUploader from '@/components/account/HeadshotUploader';
 import { createClient } from '@/lib/supabase/client';
 import { ALL_DISCIPLINES, INTENT_LABELS, INTENTS, afterOnboarding, type Intent } from '@/lib/onboarding';
 import { DISCIPLINE_LABELS, type Discipline } from '@/lib/types';
+import { TEXTS_LIVE } from '@/lib/texts';
 
 type Props = {
   next: string;
@@ -26,8 +27,10 @@ type Props = {
   consentText: string;
 };
 
-const STEPS = ['intent', 'discipline', 'zip', 'photo', 'phone'] as const;
-type Step = (typeof STEPS)[number];
+const ALL_STEPS = ['intent', 'discipline', 'zip', 'photo', 'phone'] as const;
+type Step = (typeof ALL_STEPS)[number];
+// The phone step is only for text alerts, so it's left out while texts are paused.
+const STEPS: readonly Step[] = TEXTS_LIVE ? ALL_STEPS : ALL_STEPS.filter((s) => s !== 'phone');
 
 const primary = 'bg-saddle-green text-white rounded-md px-5 py-2.5 font-semibold disabled:opacity-50';
 const quiet = 'text-saddle-muted underline underline-offset-2 px-2 py-2.5';
