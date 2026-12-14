@@ -484,10 +484,6 @@ const guide: Guide = {
   readMinutes: 12,
   faqs,
   sources: [
-    ['TackTack: Used saddle prices by brand', 'https://tacktackroom.com/saddle-prices'],
-    ['TackTack: Used CWD saddle prices', 'https://tacktackroom.com/saddle-prices/cwd'],
-    ['TackTack: Used Devoucoux saddle prices', 'https://tacktackroom.com/saddle-prices/devoucoux'],
-    ['TackTack: Used Antares saddle prices', 'https://tacktackroom.com/saddle-prices/antares'],
     ['Orchid Bertelsen: Used French Saddle Prices', 'https://orchid.substack.com/p/used-french-saddle-prices']
   ],
   note: 'Sale prices are TackTack’s published completed sales (listed price at the time of sale); the age curve uses asking prices from Orchid Bertelsen’s September 2026 survey. Neither is SaddleUp data. The fee table is an illustration. Fees are subject to change.',
