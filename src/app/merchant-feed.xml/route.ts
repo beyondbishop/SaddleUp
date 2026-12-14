@@ -5,7 +5,7 @@
 import { createAdminClient } from '@/lib/supabase/server';
 import { SITE_URL } from '@/lib/seo';
 import { DISCIPLINE_LABELS } from '@/lib/types';
-import { HANDLING_DAYS, merchantTitle, shippingEstimate, type MerchantListing } from '@/lib/merchant';
+import { HANDLING_DAYS, cachedShippingEstimate, merchantTitle, shippingEstimate, type MerchantListing } from '@/lib/merchant';
 
 // Built on request (never during deploys); the CDN keeps a copy for an hour (Cache-Control below).
 export const dynamic = 'force-dynamic';
@@ -44,7 +44,14 @@ export async function GET() {
     .eq('status', 'active')
     .order('updated_at', { ascending: false });
   const listings = ((data ?? []) as unknown as MerchantListing[]).filter((l) => l.images?.length && l.price_cents > 0);
-  const shipping = await pool(listings, 3, (l) => shippingEstimate(l));
+  // Fetch missing carrier quotes until 40s in, then use saved quotes only, so the feed always
+  // answers inside the 60s limit. Quotes are saved for 24h, so the next fetch fills the gaps.
+  const deadline = Date.now() + 40_000;
+  const shipping = await pool(listings, 4, (l) =>
+    Date.now() < deadline
+      ? Promise.race([shippingEstimate(l), new Promise<null>((r) => setTimeout(() => r(null), Math.max(0, deadline + 10_000 - Date.now())))])
+      : cachedShippingEstimate(l.id, l.price_cents)
+  );
 
   const items = listings.map((l, i) => {
     const images = (l.images ?? []).filter((u) => /^https:\/\//.test(u));
