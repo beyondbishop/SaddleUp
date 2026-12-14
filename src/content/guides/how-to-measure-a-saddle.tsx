@@ -1,33 +1,42 @@
 import { SELLER_FEE_PERCENT } from '@/lib/fees';
 import { A, Callout, CTA, H2, H3, OL, P, UL } from '@/components/guides/Prose';
 import type { Guide } from './types';
+import SeatSizeCalculator from '@/components/guides/SeatSizeCalculator';
 
 const SELL = '/dashboard';
 
 const faqs: Guide['faqs'] = [
   {
-    q: 'Where is the size stamped on an English saddle?',
-    a: 'Lift the flap and look on the underside of the skirt near the stirrup bar, on the panel, or on a small metal plate. Many brands stamp the seat size, tree width, flap code and a serial number there. Some put a nameplate on the back of the cantle.'
+    q: 'What size saddle do I need?',
+    a: 'Measure your thigh sitting on a hard chair, from the back of your seat to the back of your knee. Under 16.5" is usually a 15" English seat, 16.5–18.5" a 16", 18.5–20" a 16.5", 20–21.5" a 17", 21.5–23" a 17.5", and over 23" an 18" or bigger. Go about 2" smaller for western. Then sit in it: your knee should land around the middle of the knee roll.'
   },
   {
-    q: 'How do I measure the seat size of an English saddle?',
-    a: 'Measure in a straight line from the nailhead or screw on the side of the pommel to the center of the back edge of the cantle. Round to the nearest half inch. Most adult English saddles are between 16 and 18 inches.'
-  },
-  {
-    q: 'How do I find the tree width if it isn’t stamped?',
-    a: 'Measure straight across between the tips of the tree points, which are the stiff bars inside the front of the panels, and list that number in centimeters. Brands label widths differently, so the measurement is more useful to a buyer than a guessed label.'
+    q: 'How do I measure the seat of an English saddle?',
+    a: 'Run a straight tape from the nailhead on the side of the pommel to the center of the back of the cantle, without letting it sag into the seat. Measure both sides, since the nailheads aren’t always level, and round to the nearest half inch.'
   },
   {
     q: 'How do I measure a western saddle seat?',
-    a: 'Measure from the back of the swell (the fork) to the top edge of the cantle where the seat meets the binding. Most adult western seats are between 14 and 17 inches.'
+    a: 'Measure from the back of the swell, where it meets the seat, to the top of the cantle just in front of the binding. Most adult western seats are 14" to 17".'
   },
   {
-    q: 'Does a tree measurement in centimeters mean the same thing for every brand?',
-    a: 'No. A 31 cm tree from one brand can fit differently from a 31 cm tree from another, because brands measure in slightly different places and shape their trees differently. Give buyers the number and the brand, and let them compare.'
+    q: 'How do western and English seat sizes compare?',
+    a: 'A western seat usually runs about 2" smaller than the English seat that fits the same rider, so a 17" English rider is typically a 15" western rider.'
   },
   {
-    q: 'What if I can’t find any measurements?',
-    a: 'Measure what you can (seat size and the tree points take five minutes with a tape measure), photograph the underside of the flaps, and say in your listing what you measured yourself. A local saddle fitter or tack shop can confirm the tree width.'
+    q: 'Where is the size stamped on an English saddle?',
+    a: 'Lift the flap and look on the skirt near the stirrup bar, on the panel, or on a small metal plate. Some brands put a nameplate on the back of the cantle. The stamp usually shows the seat size, the tree width, a flap code and a serial number.'
+  },
+  {
+    q: 'Is a medium tree the same in every brand?',
+    a: 'No. Tree labels and even centimeter sizes don’t translate between brands, because makers measure at different points and shape their trees differently. Measure point to point yourself and keep the brand’s stamp alongside it.'
+  },
+  {
+    q: 'How do I measure my horse for a saddle?',
+    a: 'Mold a flexible curve over the withers about three fingers behind the shoulder blade and trace the shape onto cardboard; that shows the width and angle the tree needs. Then follow the last rib up to the spine and mark it: the saddle panels shouldn’t go past that point.'
+  },
+  {
+    q: 'How do I measure the gullet of a western saddle?',
+    a: 'Measure straight across between the bars at about the height of the front conchos, and check the bar stamp. Classic reference widths: about 5¾" regular quarter horse, 6" semi quarter horse, 6¼–6½" full quarter horse, 6¾–7" extra wide.'
   }
 ];
 
@@ -103,150 +112,163 @@ function FlapDiagram() {
 function Body() {
   return (
     <>
-      <Callout>
-        <strong>What buyers look for first:</strong> seat size and tree width. If those are missing, most riders scroll
-        past, because they can&apos;t tell whether the saddle will fit them or their horse. Ten minutes with a tape
-        measure and your phone camera fixes that.
-      </Callout>
-
-      <H2 id="you-need">What you need</H2>
-      <UL>
-        <li>A soft tape measure (a sewing tape works best; a metal tape is fine for straight lines)</li>
-        <li>Your phone, for photos</li>
-        <li>Good light, and the saddle on a stand, a fence rail or the back of a sofa</li>
-      </UL>
-
-      <H2 id="stamp">Step 1: Look for the stamp first</H2>
       <P>
-        Most saddles tell you their sizes. Lift each flap and look for a stamp or small metal plate. The usual places:
-      </P>
-      <UL>
-        <li>The underside of the skirt, near the stirrup bar</li>
-        <li>The panel, under the flap</li>
-        <li>A nameplate on the back of the cantle</li>
-        <li>Along the billets or on a tag</li>
-      </UL>
-      <P>Here&apos;s how to read what you find:</P>
-      <UL>
-        <li>
-          <strong>Seat size:</strong> a number like 16.5, 17 or 17.5 (inches).
-        </li>
-        <li>
-          <strong>Tree width:</strong> letters like N (narrow), MN (medium narrow), M (medium), MW (medium wide), W (wide)
-          or XW (extra wide); or a number in centimeters like 28, 31 or 32; or a colored gullet plate if the saddle has a
-          changeable gullet.
-        </li>
-        <li>
-          <strong>Flap:</strong> a code like 2A, 3L or +2, which is the brand&apos;s own flap length and position code.
-        </li>
-        <li>
-          <strong>Serial number or date code:</strong> often a longer number. The maker can usually tell you the year
-          and original specs from it.
-        </li>
-      </UL>
-      <P>
-        Photograph the stamp even if you can read it. Buyers trust a clear photo of the stamp more than anything typed
-        in a description.
+        Every saddle has two numbers that matter. Seat size, in inches, is about you. Tree width is about your horse.
+        Get both right and you&apos;re most of the way to a saddle that works; get either one wrong and no amount of
+        good leather will save it. SaddleUp started because a custom saddle didn&apos;t fit our horse, so we care a lot
+        about this part.
       </P>
 
-      <H2 id="seat">Step 2: Measure the seat size</H2>
-      <H3>English saddles</H3>
+      <H2 id="size-chart">What size saddle do you need?</H2>
+      <P>
+        Your seat size follows the length of your thigh, not your height or your jeans size. Sit on a hard kitchen chair
+        with your feet flat and your knees level with your hips, and measure from the back of your seat to the back of
+        your knee.
+      </P>
+      <div className="my-6 overflow-x-auto">
+        <table className="w-full text-[15px] border-collapse">
+          <thead>
+            <tr className="border-b-2 border-saddle-brown/30 text-left">
+              <th className="py-2 pr-4">Thigh length</th>
+              <th className="py-2 pr-4">English seat</th>
+              <th className="py-2">Western seat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Under 16.5" (42 cm)', '15"', '13"'],
+              ['16.5"–18.5" (42–47 cm)', '16"', '14"'],
+              ['18.5"–20" (47–51 cm)', '16.5"', '14.5"'],
+              ['20"–21.5" (51–55 cm)', '17"', '15"'],
+              ['21.5"–23" (55–58 cm)', '17.5"', '15.5"'],
+              ['Over 23" (58 cm)', '18"+', '16"+']
+            ].map(([t, e, w]) => (
+              <tr key={t} className="border-b border-saddle-brown/10">
+                <td className="py-2 pr-4">{t}</td>
+                <td className="py-2 pr-4">{e}</td>
+                <td className="py-2">{w}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <SeatSizeCalculator />
+      <P>
+        The chart gets you to the right rack. Sitting in the saddle tells you the rest. In an English saddle, with your
+        stirrups at your normal length, your knee should land around the middle of the knee roll or block, and you
+        shouldn&apos;t be pushed against the cantle. In a western saddle, you want about three fingers between the front
+        of your thigh and the swell, and about four fingers between the back of your seat and the cantle. No room means
+        it&apos;s too small; a full hand means it&apos;s too big.
+      </P>
+      <P>
+        Two things throw the chart off. A deep dressage seat rides small, so plenty of riders who are a 17&quot; in a
+        close contact saddle are a 17.5&quot; in dressage. And a western saddle with a steep, undercut swell can feel
+        tighter than a slick fork with the same number on it.
+      </P>
+
+      <H2 id="seat">How to measure the seat</H2>
+      <H3>English</H3>
       <SeatDiagram />
-      <OL>
-        <li>Find the nailhead or screw on the side of the pommel, just below the front of the seat.</li>
-        <li>Find the center of the back edge of the cantle.</li>
-        <li>Measure in a straight line between them (don&apos;t follow the dip of the seat).</li>
-        <li>Round to the nearest half inch. Most adult English saddles are 16 to 18 inches.</li>
-      </OL>
-      <H3>Western saddles</H3>
       <P>
-        Measure from the back of the swell (the fork) to the top edge of the cantle, where the seat meets the binding.
-        Most adult western seats are 14 to 17 inches.
+        Find the nailhead (or screw) on the side of the pommel, just below where the seat starts. Run a straight tape
+        from it to the center of the cantle&apos;s back edge. Don&apos;t let the tape sag into the seat, and don&apos;t
+        start from the front edge of the leather, which is the most common way people end up a size off. Measure both
+        sides: the two nailheads aren&apos;t always level, and the readings can differ by a quarter inch. Round to the
+        nearest half inch.
+      </P>
+      <H3>Western</H3>
+      <P>
+        Measure from the back of the swell, where it meets the seat, to the top of the cantle just in front of the
+        binding. Most adult western seats are 14&quot; to 17&quot;. Because swells are built so differently, two
+        16&quot; saddles can ride a half size apart, which is why the sit test above matters more here.
       </P>
 
-      <H2 id="tree">Step 3: Find the tree width</H2>
+      <H2 id="tree">How to measure the tree</H2>
       <P>
-        Tree width is about the horse: it&apos;s how wide the front of the saddle is where it sits over the
-        withers. It&apos;s the single most important detail for fit, so if it isn&apos;t stamped, it&apos;s worth
-        measuring.
+        The tree width is the shape of the saddle where it sits over your horse&apos;s withers and shoulders. Too
+        narrow and it pinches; too wide and it sits down on the withers and rocks.
       </P>
-      <H3>English saddles: point to point</H3>
+      <H3>English: check the stamp, then measure anyway</H3>
+      <P>
+        Lift the flap and look on the skirt near the stirrup bar, on the panel, or on a small plate. Most saddles are
+        stamped with a seat size and a tree width: a letter (N, MN, M, MW, W, XW), a number in centimeters, or a gullet
+        plate color on saddles with a changeable gullet.
+      </P>
+      <P>
+        Here&apos;s the catch: those labels don&apos;t translate between brands. One maker&apos;s medium is another
+        maker&apos;s medium-wide, and a 31 cm tree from one company can fit differently from a 31 cm tree from another,
+        because they measure at different points and shape the tree differently. So measure it yourself too.
+      </P>
       <TreeDiagram />
-      <OL>
-        <li>
-          Lift the flap. Under the front of the panel, feel for the tree point: a stiff bar running down from the pommel.
-          Its tip is usually a few inches below the stirrup bar.
-        </li>
-        <li>Mark or hold both tips, one on each side.</li>
-        <li>Measure straight across between them, in centimeters.</li>
-      </OL>
       <P>
-        List it as a measurement, for example &ldquo;tree measures about 29 cm point to point (not stamped).&rdquo;
-        Brands label widths differently, so a 29 cm tree might be called medium by one brand and medium narrow by
-        another. The number, the brand and a photo let a buyer (or their saddle fitter) judge the fit.
+        Under the front of the panel you&apos;ll feel the tree points, two stiff bars running down from the pommel.
+        Measure straight across between their tips, in centimeters. Write it down along with the brand and the stamp.
+        That combination is what a saddle fitter needs.
       </P>
-      <H3>Western saddles: gullet width and bars</H3>
+      <H3>Western: gullet width and bars</H3>
       <P>
-        Measure across the front of the gullet (the opening under the swell) at its narrowest point, in inches. Look
-        for a bar stamp such as Semi Quarter Horse, Full Quarter Horse or Arabian.
+        Measure straight across the gullet, between the bars, at about the height of the front conchos. Then look for
+        the bar stamp. The classic reference widths are about 5¾&quot; for regular quarter horse bars, 6&quot; for semi
+        quarter horse, 6¼&quot; to 6½&quot; for full quarter horse, 6¾&quot; to 7&quot; for extra wide, and 6¼&quot; to
+        6¾&quot; for Arabian bars, which are also flatter front to back. Makers don&apos;t all measure in the same spot,
+        so trust your tape and the stamp over any one chart.
       </P>
-      <Callout>
-        <strong>Not sure?</strong> Say so. &ldquo;Seller measured, please confirm with your fitter&rdquo; is honest and
-        still far more useful than leaving it blank. A local saddle fitter or tack shop can confirm the tree width in a
-        few minutes.
-      </Callout>
 
-      <H2 id="flap">Step 4: Flap length and position</H2>
+      <H2 id="horse">How to measure your horse</H2>
+      <P>
+        You need two things: the shape of the withers, and how much back you have to work with.
+      </P>
+      <P>
+        For the shape, buy a flexible curve from an art supply store (a length of soft wire works too). Find the back
+        edge of the shoulder blade, go about three fingers behind it, and mold the curve over the withers there. Lift it
+        off carefully, trace it onto cardboard, and write the date on it. Hold that tracing up to the front of any
+        saddle you&apos;re considering. Do it again every few months, because backs change with fitness, age and
+        weight.
+      </P>
+      <P>
+        For the length, find the last rib, follow it up to the spine, and mark the spot with chalk. That&apos;s the end
+        of the part of the back built to carry weight. The saddle panels shouldn&apos;t go past it. Short-backed horses,
+        including a lot of Arabians, Iberian breeds and modern warmbloods, often need a shorter saddle than the
+        rider&apos;s seat size would suggest. That&apos;s one of the most common reasons a saddle that fits the rider
+        doesn&apos;t fit the horse.
+      </P>
+
+      <H2 id="flap">Flap length</H2>
       <FlapDiagram />
       <P>
-        Measure from the stirrup bar down to the bottom edge of the flap, in inches. Then note whether the flap is cut
-        forward (it angles ahead of the stirrup bar, common on jumping saddles) or straight (common on dressage
-        saddles). If the stamp has a flap code like 2A, include that too.
+        Measure from the stirrup bar to the bottom of the flap. Then look at the angle: jumping saddles are cut forward,
+        dressage flaps hang long and straight. If your knee sits off the front of the flap at your jumping length, you
+        need a more forward flap, not a bigger seat. Brands also use their own flap codes (2A, 3L, +2 and so on), and
+        those go on the stamp next to the seat size.
       </P>
 
-      <H2 id="panels">Step 5: Panels and flocking</H2>
-      <UL>
-        <li>
-          <strong>Wool flocked:</strong> panels feel firm but give a little when pressed, and can be reflocked by a
-          saddler. The most common on quality English saddles.
-        </li>
-        <li>
-          <strong>Foam:</strong> lighter and evenly springy all over; it can&apos;t be adjusted.
-        </li>
-        <li>
-          <strong>Air panels (such as CAIR):</strong> usually labeled on the panel or stamp.
-        </li>
-      </UL>
+      <H2 id="other-types">Dressage, Australian and adjustable saddles</H2>
       <P>
-        Also mention knee or thigh blocks and whether they&apos;re fixed or adjustable (some attach with Velcro under the
-        flap).
+        Dressage saddles measure the same way as any English saddle; just remember the deeper seat. Australian stock
+        saddles are generally measured like English saddles, pommel to the center of the cantle. On saddles with an
+        adjustable tree or interchangeable gullet plates, note the width it&apos;s set to now and which plates come
+        with it, since that changes who it can fit.
       </P>
 
-      <H2 id="year">Step 6: The year</H2>
+      <H2 id="selling">If you&apos;re selling: what to put in your listing</H2>
       <P>
-        If there&apos;s a serial number or date code, send it to the maker or an authorized dealer. Many can tell you
-        the year and the original specifications, including the tree width. Never guess the year; &ldquo;year
-        unknown&rdquo; is fine.
+        Buyers filter by seat size and tree width first, and most will scroll past a listing without them. Photograph
+        the stamp even if you&apos;ve typed it out; a clear photo of the stamp is the thing buyers trust most. If
+        there&apos;s a serial number, the maker can often tell you the year and original specs from it. If you
+        can&apos;t find a year, say so rather than guess.
       </P>
-
-      <H2 id="photos">Step 7: The photos buyers want</H2>
-      <OL>
-        <li>Full side view, both sides</li>
-        <li>The stamp or plate, close up and in focus</li>
-        <li>Straight down onto the seat</li>
-        <li>The front, looking at the pommel and gullet</li>
-        <li>The underside: both panels and the channel down the middle</li>
-        <li>The flaps and knee blocks</li>
-        <li>Any wear, scuffs or repairs, close up (buyers trust sellers who show them)</li>
-      </OL>
-
-      <H2 id="write-it">Put it together</H2>
-      <P>Here&apos;s how a complete listing reads:</P>
+      <P>
+        Mention whether the panels are wool flocked (firm with a little give, and a saddler can reflock them), foam or
+        air, and whether the knee or thigh blocks are fixed or adjustable. Then add photos: both sides, the stamp, the
+        seat from above, the front looking into the gullet, the panels and channel underneath, and close-ups of any
+        wear. Showing the scuffs makes buyers trust the rest of your photos.
+      </P>
+      <P>A complete listing reads something like this:</P>
       <Callout>
         <span className="block font-mono text-[15px] leading-7">
           17.5&quot; close contact, brand and model
           <br />
-          Tree: 31 cm (stamped), medium
+          Tree: medium, 31 cm point to point (stamped and measured)
           <br />
           Flap: forward, 16.5&quot; from the stirrup bar
           <br />
@@ -264,14 +286,14 @@ function Body() {
 function Conclusion() {
   return (
     <>
-      <H2 id="list-it">Ready to list it?</H2>
+      <H2 id="next">Next step</H2>
       <P>
-        Once you have your seat size and tree width, your saddle shows up for the riders it actually fits. On SaddleUp,
-        buyers search by seat size and tree width, so a measured saddle reaches the right people. It&apos;s free to list
-        during our beta, and the total fee is {SELLER_FEE_PERCENT}% only if it sells.
+        Every saddle on SaddleUp lists its seat size and tree width, so you can shop by fit instead of by photo, and
+        every purchase comes with a 5-day inspection window to try it on your horse. <A href="/saddles">Browse used
+        saddles</A> or <A href="/match">match a saddle to your horse</A>.
       </P>
       <P>
-        Already have a SaddleUp listing? Open it from your <A href="/dashboard">dashboard</A> and add what you measured.
+        Selling? Listing is free during our beta, and the {SELLER_FEE_PERCENT}% fee only applies if it sells.
       </P>
       <CTA href={SELL}>List your saddle on SaddleUp →</CTA>
     </>
@@ -280,15 +302,15 @@ function Conclusion() {
 
 const guide: Guide = {
   slug: 'how-to-measure-a-saddle',
-  title: 'How to Measure Your Saddle: Seat Size, Tree Width, Flap and More',
-  metaTitle: 'How to Measure a Saddle: Seat Size & Tree Width Guide',
+  title: 'How to Measure a Saddle: Seat Size, Tree Width and What Size You Need',
+  metaTitle: 'How to Measure a Saddle: Seat Size, Tree Width & Size Chart',
   description:
-    'How to find and measure your saddle’s seat size, tree width, flap length and panels, with diagrams of exactly where to measure, so buyers know it fits.',
+    'Measure an English or western saddle’s seat size, tree and gullet width, with diagrams, a saddle size chart, a seat size calculator and how to measure your horse.',
   summary:
-    'Check under the flaps for a stamp first. If there isn’t one, measure the seat from the pommel nailhead to the center of the cantle, and the tree straight across between the tips of the tree points. Photograph the stamp and the underside.',
+    'Seat size is about you: measure from the nailhead beside the pommel to the center of the cantle (western: back of the swell to the top of the cantle). Tree width is about your horse: measure across the tree points under the flap, and trace your horse’s withers to compare.',
   published: '2026-11-09',
-  updated: '2026-11-09',
-  readMinutes: 6,
+  updated: '2026-12-14',
+  readMinutes: 8,
   faqs,
   sources: [],
   note: 'Measurements describe the saddle, not the fit on a particular horse. Brands size trees differently; a qualified saddle fitter can confirm fit.',
