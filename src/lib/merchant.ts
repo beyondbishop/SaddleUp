@@ -2,7 +2,7 @@
 // Used by the product feed (/merchant-feed.xml) and the Product structured data on saddle pages.
 import 'server-only';
 import { createAdminClient } from '@/lib/supabase/server';
-import { parcelFor, quoteByZip, shippoConfigured } from '@/lib/shippo';
+import { parcelFor, quoteByZip, shippingConfigured } from '@/lib/shipping';
 import { DISCIPLINE_LABELS, TREE_WIDTH_LABELS, type Discipline, type TreeWidth } from '@/lib/types';
 
 /** Seller has this many business days to ship (order-rules DISPATCH_BUSINESS_DAYS). */
@@ -62,7 +62,7 @@ export async function cachedShippingEstimate(listingId: string, priceCents: numb
 
 /** Highest ground quote to the reference ZIPs, fetching (and caching) any that are missing. */
 export async function shippingEstimate(l: MerchantListing): Promise<number | null> {
-  if (!l.location_zip || !shippoConfigured()) return null;
+  if (!l.location_zip || !shippingConfigured()) return null;
   const admin = createAdminClient();
   const { data: recent } = await admin
     .from('shipping_quotes')

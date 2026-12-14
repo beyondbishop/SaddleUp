@@ -3,7 +3,7 @@
 // delivery, insured for the full price. Checkout charges exactly this quote.
 import { NextResponse } from 'next/server';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
-import { parcelFor, quoteByZip, shippoConfigured } from '@/lib/shippo';
+import { parcelFor, quoteByZip, shippingConfigured } from '@/lib/shipping';
 import { isUuid } from '@/lib/lists-server';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 const QUOTE_HOURS = 24;
 
 export async function POST(req: Request) {
-  if (!shippoConfigured()) return NextResponse.json({ error: 'Shipping quotes are unavailable right now.' }, { status: 503 });
+  if (!shippingConfigured()) return NextResponse.json({ error: 'Shipping quotes are unavailable right now.' }, { status: 503 });
   const body = await req.json().catch(() => ({}));
   const zip = typeof body.zip === 'string' ? body.zip.trim().slice(0, 5) : '';
   if (!isUuid(body.listingId)) return NextResponse.json({ error: 'Saddle not found.' }, { status: 404 });
