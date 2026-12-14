@@ -12,19 +12,19 @@ const EX = 3000;
 const faqs: Guide['faqs'] = [
   {
     q: 'How much should I sell my used saddle for?',
-    a: 'Start by researching comparable saddles of the same brand, model, age, size, and condition. Use completed sale prices whenever possible, then adjust your asking price to reflect your saddle’s specifications and current demand.'
+    a: 'Find completed sales of the same brand and model, then adjust for age, seat size and condition. As a rough guide, a premium saddle is worth about half its new price at five years old, and the popular 17" and 17.5" seats sell for more than small or very large ones.'
   },
   {
     q: 'How much does a used Devoucoux saddle cost?',
-    a: 'Used Devoucoux prices vary widely depending on model, age, condition, and configuration. Compare your specific model with current listings and recent completed sales to establish a realistic range.'
+    a: 'On TackTack, used Devoucoux saddles have a median sale price of about $2,690, with the middle half selling between $1,900 and $3,250. Newer lines such as the Biarritz S, Biarritz Lab and Chiberta Lab sell for about $3,200 to $3,300; an original Biarritz for about $1,800.'
   },
   {
     q: 'How much is a used CWD saddle worth?',
-    a: 'A CWD saddle’s resale value depends on its model, manufacturing year, seat size, flap configuration, condition, and buyer demand. There is no single resale price that accurately represents every CWD saddle.'
+    a: 'Used CWD saddles have a median sale price of about $2,795 on TackTack, with the middle half selling between $2,200 and $3,400. The Mademoiselle sells highest (about $3,700); the SE01 and SE02 sell for about $2,500 to $2,550.'
   },
   {
-    q: 'Do English saddles depreciate?',
-    a: 'Most saddles experience some depreciation with age and use. The rate varies substantially based on brand, model, condition, construction, and market demand.'
+    q: 'How fast do English saddles depreciate?',
+    a: 'Yes, and fastest early. Asking prices for used French saddles suggest they lose about half their value in the first five years, then only about $200 a year after that.'
   },
   {
     q: 'Is a saddle worth more if it has been professionally maintained?',
@@ -101,26 +101,43 @@ function Body() {
         how to price your saddle competitively without leaving unnecessary money on the table.
       </P>
 
-      <H2 id="what-is-it-worth">How much is a used English saddle worth?</H2>
+      <H2 id="what-is-it-worth">What used saddles actually sell for, by brand</H2>
       <P>
-        A used English saddle&apos;s value depends on its current resale market, rather than what the original owner paid
-        for it. As a starting point, sellers can research comparable saddles and consider the following factors:
+        The best public record of used saddle prices we know of is TackTack, a marketplace that publishes the price of
+        every saddle sold on it since 2021. Across more than 4,300 sales, the median used saddle sold for $1,600. Here is
+        what the most traded brands go for:
       </P>
-      <UL>
-        <li><strong>Brand:</strong> Established premium brands may attract buyers willing to pay more for particular models.</li>
-        <li><strong>Age:</strong> Newer saddles may command higher prices, depending on condition and demand.</li>
-        <li><strong>Condition:</strong> Leather wear, stitching, billet condition, and structural integrity affect value.</li>
-        <li><strong>Model:</strong> Certain models remain desirable because of their design, reputation, or suitability for a riding discipline.</li>
-        <li><strong>Fit specifications:</strong> Seat size, tree width, flap configuration, and panel shape can influence buyer interest.</li>
-        <li><strong>Adjustability:</strong> Some buyers specifically seek wool-flocked or adjustable saddle designs.</li>
-        <li><strong>Market demand:</strong> A saddle&apos;s value ultimately depends on what a buyer is prepared to pay.</li>
-      </UL>
+      <Table
+        head={['Brand', 'Median sale', 'Middle half of sales', 'Sales']}
+        rows={[
+          ['Voltaire Design', 3250, '$2,700–$3,950', '263'],
+          ['CWD', 2795, '$2,200–$3,400', '735'],
+          ['Devoucoux', 2690, '$1,900–$3,250', '310'],
+          ['Antares', 2500, '$1,900–$3,000', '348'],
+          ['Butet', 2500, '$1,700–$3,350', '221'],
+          ['Custom Saddlery', 2000, '$1,200–$2,700', '44'],
+          ['Amerigo', 1900, '$1,350–$3,000', '39'],
+          ['Schleese', 1750, '$1,200–$2,500', '38'],
+          ['Prestige', 1650, '$950–$2,500', '81'],
+          ['Bruno Delgrange', 1650, '$1,000–$2,100', '56'],
+          ['County', 1600, '$1,000–$2,100', '82'],
+          ['Stubben', 1500, '$600–$2,395', '148'],
+          ['Albion', 1100, '$675–$1,500', '34'],
+          ['Bates', 1000, '$800–$1,350', '122'],
+          ['Pessoa', 950, '$700–$1,295', '187'],
+          ['M. Toulouse', 850, '$650–$1,100', '97'],
+          ['Collegiate', 550, '$350–$750', '140'],
+          ['Henri de Rivel', 550, '$400–$750', '127'],
+          ['Wintec', 400, '$250–$560', '85']
+        ]}
+        note="Completed TackTack sales, 2021 to December 2026. The price is the listed price when the saddle sold; the final negotiated amount can differ."
+      />
       <P>
-        There is no universal depreciation percentage that accurately values every saddle. For example, a well-maintained
-        older saddle in a desirable configuration may sell for more than a newer saddle with unusual specifications or
-        significant wear.
+        Two things jump out. First, the French brands sit in their own tier, roughly $2,500 to $3,250, and the gap
+        between them is smaller than their reputations suggest. Second, the price range inside each brand is wide. A
+        CWD can sell for $2,200 or $3,400 depending on model, age, size and condition, so the brand alone gets you to
+        a range, not a price.
       </P>
-      <P>The most reliable approach is to compare your saddle with similar examples that have actually sold.</P>
 
       <H2 id="five-steps">How to determine your saddle&apos;s resale value in five steps</H2>
       <H3>Step 1: Identify the exact brand and model</H3>
@@ -224,60 +241,111 @@ function Body() {
         retain approximately {usd(EX - fee(EX))} before any additional applicable expenses.
       </P>
 
-      <H2 id="premium-brands">Do premium English saddles hold their value?</H2>
+      <H2 id="depreciation">How fast do saddles lose value?</H2>
       <P>
-        Premium English saddles can retain meaningful resale value when they are well maintained and remain desirable to
-        buyers. However, brand reputation alone doesn&apos;t guarantee a particular resale price. Here are several brands
-        frequently encountered in the used English saddle market.
+        A new French jumping saddle costs about $7,000 to $8,500 today. In September 2026, rider and writer Orchid
+        Bertelsen priced 303 used French saddles that were listed with a model year at four big US consignment shops.
+        These are asking prices, not sale prices, but the shape of the curve is the useful part:
       </P>
-      <H3>Devoucoux saddles</H3>
+      <Table
+        head={['Saddle age', 'Median asking price']}
+        rows={[
+          ['About 2 years', 4250],
+          ['About 5 years', 3675],
+          ['About 7 years', 2925],
+          ['9 to 12 years', 2300],
+          ['13 years or more', 1500]
+        ]}
+        note="Asking prices at Highline Tack, Aiken Tack Exchange, Farm House Tack and Olson’s, September 2026. Ponies and demos excluded."
+      />
       <P>
-        Devoucoux produces premium French saddles used across several equestrian disciplines. When evaluating a used
-        Devoucoux, buyers may consider the specific model, leather condition, flap configuration, panel design, and year
-        of manufacture. Accurate photographs and manufacturer information can help sellers distinguish their saddles from
-        other listings.
+        Put simply, a premium saddle loses about half its value in the first five years, roughly 10% of the new price a
+        year. After that it slows right down: the next seven years take only about another $1,400, or around $200 a
+        year. A three- to five-year-old CWD, Devoucoux or Butet asks about 50% to 55% of what it cost new.
       </P>
-      <H3>CWD saddles</H3>
       <P>
-        CWD saddles are well established in the hunter/jumper market. Resale considerations include the model, seat size,
-        flap specifications, age, and overall condition. Because saddles may have been produced with different
-        configurations, sellers should verify the exact specifications before setting a price.
+        What that means for you: if you&apos;re buying, a saddle in the five- to ten-year range is where your money goes
+        furthest, because the steep part of the curve is already behind it. If you&apos;re selling a newer saddle,
+        sooner is better; each year you wait in the first five costs you real money.
       </P>
-      <H3>Antares saddles</H3>
+      <H3>Does any brand hold its value better?</H3>
       <P>
-        Antares produces premium saddles for multiple disciplines. Buyers evaluating a used Antares may focus on model,
-        seat size, flap design, panel configuration, and suitability for their horse. A clear description of these
-        features can make a listing more useful.
+        Less than you&apos;d think. At six to eight years old, CWD, Devoucoux and Antares all ask about the same: $2,800
+        to $2,850. Voltaire and Butet ask a few hundred dollars more when they&apos;re young, but that premium is gone by
+        about year six. On completed sales, Voltaire has the highest median of the big French brands, and TackTack
+        singles out its Palm Beach and Blue Wing models as holding value well.
       </P>
-      <H3>Pessoa saddles</H3>
       <P>
-        Pessoa is a recognizable name among English riders, particularly in jumping disciplines. Used Pessoa saddles vary
-        in age, construction, model, and condition. Researching the exact model is essential because resale prices can
-        differ substantially across the brand&apos;s product history.
+        Prices have also been steady. CWD&apos;s median sale has stayed between $2,500 and $3,000 every year since 2021,
+        and Antares between $2,500 and $2,800.
       </P>
-      <H3>Butet, Voltaire, Prestige, and other premium brands</H3>
-      <P>
-        Each manufacturer has its own model history, design characteristics, and buyer following. The key to an accurate
-        valuation is identifying the specific saddle and comparing it with similar examples.
-      </P>
-      <Callout>
-        <strong>The takeaway:</strong> A brand name provides a useful starting point. Model-specific market evidence
-        determines a more realistic asking price.
-      </Callout>
 
-      <H2 id="age">Does saddle age affect resale value?</H2>
+      <H2 id="models">Which models hold their value?</H2>
       <P>
-        Generally, age matters because materials wear, designs evolve, and buyer preferences change. However, a
-        saddle&apos;s age should always be considered alongside its condition.
+        Inside a brand, the model matters more than most sellers expect. These are median sale prices for models with at
+        least eight sales on TackTack. Newer model lines tend to be younger saddles, so part of each gap is age, but the
+        spread is still big enough to change how you price.
+      </P>
+      <H3>CWD</H3>
+      <Table
+        head={['Model', 'Median sale', 'Sales']}
+        rows={[
+          ['Mademoiselle', 3700, '77'],
+          ['SE25', 3400, '11'],
+          ['SE03', 2900, '83'],
+          ['2GS', 2900, '68'],
+          ['SE02', 2550, '154'],
+          ['SE01', 2500, '97'],
+          ['SE19', 2200, '11'],
+          ['2G', 2000, '12']
+        ]}
+      />
+      <H3>Devoucoux</H3>
+      <Table
+        head={['Model', 'Median sale', 'Sales']}
+        rows={[
+          ['Chiberta Lab', 3295, '18'],
+          ['Biarritz S', 3200, '33'],
+          ['Biarritz Lab', 3200, '28'],
+          ['Chiberta O', 2990, '19'],
+          ['Biarritz O', 2900, '42'],
+          ['Oldara', 2100, '21'],
+          ['Socoa', 1900, '10'],
+          ['Biarritz (original)', 1795, '29']
+        ]}
+      />
+      <H3>Antares</H3>
+      <Table
+        head={['Model', 'Median sale', 'Sales']}
+        rows={[
+          ['Evolution', 3000, '44'],
+          ['Contact', 3000, '37'],
+          ['Connexion', 2950, '50'],
+          ['Comfort', 2650, '19'],
+          ['Classique', 2400, '9']
+        ]}
+        note="Completed TackTack sales, 2021 to December 2026, models as stamped and reported by sellers."
+      />
+      <P>
+        The pattern: the current, in-demand lines (CWD Mademoiselle, Devoucoux&apos;s Lab and S versions, Antares
+        Evolution and Contact) sell for $3,000 and up, while older or plainer versions of the same brand sell for $1,800
+        to $2,200. An original Devoucoux Biarritz sells for about $1,400 less than a Biarritz S.
+      </P>
+      <H3>Are rare models worth more?</H3>
+      <P>
+        Not usually. The saddles that hold value are the popular ones, because that&apos;s where the buyers are. Rarity
+        only helps when it&apos;s a model people are actively hunting for. An unusual configuration more often means a
+        smaller pool of buyers and a longer wait.
       </P>
       <P>
-        A ten-year-old saddle that has been meticulously maintained may remain highly desirable. Meanwhile, a relatively
-        new saddle with significant leather damage or questionable structural integrity may be considerably less
-        valuable.
+        Seat size works the same way. For CWD, 17&quot; and 17.5&quot; seats make up most sales and sell for about $2,800,
+        while 16&quot; seats sell for about $2,200. Very small and very large seats take longer to sell, so price them a
+        little more sharply.
       </P>
+      <H3>Where you sell changes the number</H3>
       <P>
-        When preparing your listing, provide the manufacturing year if you can verify it. If you&apos;re unsure, say so
-        rather than estimating. Buyers appreciate accurate information.
+        Consignment shops ask about $700 to $1,200 more than the same brands actually sell for on TackTack, and then
+        take their commission from the sale. When you compare prices, compare sold prices to sold prices.
       </P>
 
       <H2 id="wool-flocking">Does wool flocking increase a saddle&apos;s resale value?</H2>
@@ -408,15 +476,21 @@ const guide: Guide = {
   title: 'How Much Is My Used Saddle Worth? A Complete Guide to Pricing English Saddles in 2027',
   metaTitle: 'What’s My Used Saddle Worth? How to Price It (2027 Guide)',
   description:
-    'Find out what your used saddle is worth: how brand, model, age, size and condition set the price, how to check real sold prices, and how to price it to sell.',
+    'What used saddles really sell for: median sale prices for CWD, Devoucoux, Antares, Voltaire and more, how fast saddles lose value by age, and which models hold their price.',
   summary:
-    'A used saddle is worth what comparable saddles have actually sold for, not what you paid. Match the exact brand, model, year, seat size, flap and condition against completed sales, then work back from your payout after fees.',
+    'Premium French saddles sell used for a median of about $2,500 to $3,250, lose about half their value in the first five years, then only about $200 a year. Newer, popular models (CWD Mademoiselle, Devoucoux Lab and S versions, Antares Evolution) hold their price best.',
   published: '2026-11-08',
   updated: '2026-12-14',
-  readMinutes: 11,
+  readMinutes: 12,
   faqs,
-  sources: [],
-  note: 'Saddle values and resale demand vary. Numerical examples are illustrative and do not represent verified average resale prices. Fees are subject to change.',
+  sources: [
+    ['TackTack: Used saddle prices by brand', 'https://tacktackroom.com/saddle-prices'],
+    ['TackTack: Used CWD saddle prices', 'https://tacktackroom.com/saddle-prices/cwd'],
+    ['TackTack: Used Devoucoux saddle prices', 'https://tacktackroom.com/saddle-prices/devoucoux'],
+    ['TackTack: Used Antares saddle prices', 'https://tacktackroom.com/saddle-prices/antares'],
+    ['Orchid Bertelsen: Used French Saddle Prices', 'https://orchid.substack.com/p/used-french-saddle-prices']
+  ],
+  note: 'Sale prices are TackTack’s published completed sales (listed price at the time of sale); the age curve uses asking prices from Orchid Bertelsen’s September 2026 survey. Neither is SaddleUp data. The fee table is an illustration. Fees are subject to change.',
   Body,
   Conclusion
 };
