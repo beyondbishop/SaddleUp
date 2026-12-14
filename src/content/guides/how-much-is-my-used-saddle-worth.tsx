@@ -406,13 +406,13 @@ function Conclusion() {
 const guide: Guide = {
   slug: 'how-much-is-my-used-saddle-worth',
   title: 'How Much Is My Used Saddle Worth? A Complete Guide to Pricing English Saddles in 2026',
-  metaTitle: 'How Much Is My Used Saddle Worth? | 2026 Pricing Guide',
+  metaTitle: 'What’s My Used Saddle Worth? How to Price It (2026 Guide)',
   description:
-    'Wondering what your used saddle is worth? Learn how to price Devoucoux, CWD, Antares, Pessoa, and other English saddles for resale.',
+    'Find out what your used saddle is worth: how brand, model, age, size and condition set the price, how to check real sold prices, and how to price it to sell.',
   summary:
     'A used saddle is worth what comparable saddles have actually sold for, not what you paid. Match the exact brand, model, year, seat size, flap and condition against completed sales, then work back from your payout after fees.',
   published: '2026-11-08',
-  updated: '2026-11-08',
+  updated: '2026-12-14',
   readMinutes: 11,
   faqs,
   sources: [],
