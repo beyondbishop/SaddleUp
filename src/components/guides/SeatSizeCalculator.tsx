@@ -33,7 +33,7 @@ export default function SeatSizeCalculator() {
     <div className="my-7 rounded-lg border border-saddle-brown/20 bg-white p-5">
       <p className="font-semibold text-saddle-brown">What size saddle do I need?</p>
       <p className="text-sm text-saddle-muted mt-1">
-        Sit on a flat chair, feet on the floor, and measure from the back of your seat to the back of your knee.
+        Sitting on a hard chair, measure from the back of your seat to the back of your knee.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="text-sm" htmlFor="thigh">Your thigh length</label>
@@ -60,8 +60,7 @@ export default function SeatSizeCalculator() {
             Start with an <strong>{english}&quot; English</strong> saddle or a <strong>{western}&quot; western</strong> saddle.
           </p>
           <p className="text-sm text-saddle-muted mt-1">
-            Deep-seated dressage saddles often feel half a size to a size smaller, so many riders size up for dressage.
-            Always sit in it before you decide.
+            Riding dressage? Try half a size up; deep seats ride small.
           </p>
           <p className="mt-2">
             <a href={`/saddles?seat_min=${english}&seat_max=${english}`} className="underline text-saddle-green">
