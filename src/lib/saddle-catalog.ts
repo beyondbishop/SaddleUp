@@ -96,6 +96,7 @@ const CATALOG: Record<string, BrandInfo> = {
   'Bruno Delgrange': { type: 'english', models: [] },
   Butet: { type: 'english', models: [] },
   Childeric: { type: 'english', models: [] },
+  Collegiate: { type: 'english', models: ['Graduate', 'Scholar', 'Mentor', 'Senior', 'Diploma', 'Syntovia'] },
   'County Saddlery': {
     type: 'english',
     models: [
