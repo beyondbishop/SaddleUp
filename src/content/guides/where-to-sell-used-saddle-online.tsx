@@ -53,7 +53,7 @@ function Body() {
       </P>
       <P>But where is the best place to sell a used saddle online?</P>
       <P>
-        In 2026, riders have several options, including Facebook Marketplace, eBay, traditional saddle consignment shops,
+        In 2027, riders have several options, including Facebook Marketplace, eBay, traditional saddle consignment shops,
         and specialized equestrian marketplaces like <A href="/">SaddleUp</A>. Each comes with different fees, levels of
         convenience, and potential buyers.
       </P>
@@ -372,13 +372,13 @@ function Conclusion() {
 
 const guide: Guide = {
   slug: 'where-to-sell-used-saddle-online',
-  title: 'Where to Sell a Used Saddle Online in 2026: The Complete Guide',
-  metaTitle: 'Where to Sell a Used Saddle Online in 2026 | Best Options Compared',
+  title: 'Where to Sell a Used Saddle Online in 2027: The Complete Guide',
+  metaTitle: 'Where to Sell a Used Saddle Online in 2027 | Best Options Compared',
   description:
     'Wondering where to sell your used saddle? Compare Facebook Marketplace, eBay, saddle consignment shops, and online marketplaces to find the best option.',
   summary: `Compare Facebook, eBay, consignment shops and SaddleUp on fees and effort. On a ${usd(3000)} saddle, a ${SELLER_FEE_PERCENT}% marketplace fee leaves you ${usd(3000 - fee(3000))}, versus ${usd(2100)} at a 30% consignment shop.`,
   published: '2026-11-08',
-  updated: '2026-11-08',
+  updated: '2026-12-14',
   readMinutes: 10,
   faqs,
   sources: [

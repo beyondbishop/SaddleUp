@@ -405,8 +405,8 @@ function Conclusion() {
 
 const guide: Guide = {
   slug: 'how-much-is-my-used-saddle-worth',
-  title: 'How Much Is My Used Saddle Worth? A Complete Guide to Pricing English Saddles in 2026',
-  metaTitle: 'What’s My Used Saddle Worth? How to Price It (2026 Guide)',
+  title: 'How Much Is My Used Saddle Worth? A Complete Guide to Pricing English Saddles in 2027',
+  metaTitle: 'What’s My Used Saddle Worth? How to Price It (2027 Guide)',
   description:
     'Find out what your used saddle is worth: how brand, model, age, size and condition set the price, how to check real sold prices, and how to price it to sell.',
   summary:
