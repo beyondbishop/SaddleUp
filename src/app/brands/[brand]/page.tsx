@@ -6,6 +6,7 @@ import LandingPage from '@/components/LandingPage';
 import { DISCIPLINE_LABELS, type Discipline, type Listing } from '@/lib/types';
 import { brandPath, disciplinePath } from '@/lib/seo';
 import { brandInfo } from '@/lib/saddle-catalog';
+import { BRAND_CONTENT } from '@/content/brands';
 
 async function load(slug: string) {
   const supabase = createClient();
@@ -30,9 +31,10 @@ function introFor(name: string) {
 export async function generateMetadata({ params }: { params: { brand: string } }): Promise<Metadata> {
   const found = await load(params.brand);
   if (!found) return {};
+  const content = BRAND_CONTENT[found.brand.slug];
   return {
-    title: `Used ${found.brand.name} Saddles for Sale`,
-    description: introFor(found.brand.name),
+    title: content?.metaTitle ?? `Used ${found.brand.name} Saddles for Sale`,
+    description: content?.metaDescription ?? introFor(found.brand.name),
     alternates: { canonical: brandPath(found.brand.slug) },
     robots: found.listings.length ? undefined : { index: false, follow: true }
   };
@@ -42,6 +44,7 @@ export default async function BrandPage({ params }: { params: { brand: string } 
   const found = await load(params.brand);
   if (!found) return notFound();
   const { brand, listings } = found;
+  const content = BRAND_CONTENT[brand.slug];
 
   const disciplineCounts = new Map<Discipline, number>();
   for (const l of listings) disciplineCounts.set(l.discipline, (disciplineCounts.get(l.discipline) ?? 0) + 1);
@@ -49,13 +52,16 @@ export default async function BrandPage({ params }: { params: { brand: string } 
   return (
     <LandingPage
       heading={`Used ${brand.name} Saddles`}
-      intro={introFor(brand.name)}
+      intro={content?.intro ?? introFor(brand.name)}
       path={brandPath(brand.slug)}
       breadcrumb={brand.name}
       listings={listings}
       searchHref={`/saddles?brand=${brand.slug}`}
       relatedTitle={`${brand.name} saddles by discipline`}
       related={Array.from(disciplineCounts, ([d, count]) => ({ label: DISCIPLINE_LABELS[d], href: disciplinePath(d), count }))}
-    />
+      faqs={content?.faqs}
+    >
+      {content && <content.Body />}
+    </LandingPage>
   );
 }

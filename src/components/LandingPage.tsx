@@ -17,7 +17,9 @@ export default async function LandingPage({
   listings,
   searchHref,
   related,
-  relatedTitle
+  relatedTitle,
+  children,
+  faqs
 }: {
   heading: string;
   intro: string;
@@ -27,6 +29,10 @@ export default async function LandingPage({
   searchHref: string;
   related?: { label: string; href: string; count?: number }[];
   relatedTitle?: string;
+  /** Optional guide content shown under the listings (brand pages). */
+  children?: React.ReactNode;
+  /** Optional FAQs, shown on the page and as FAQPage structured data. */
+  faqs?: { q: string; a: string }[];
 }) {
   const sellers = await getSellerChips(listings.map((l) => l.seller_id));
   const jsonLd = [
@@ -55,7 +61,14 @@ export default async function LandingPage({
           name: `${l.seat_size}" ${l.brands?.name ?? ''} ${l.model}`.replace(/\s+/g, ' ')
         }))
       }
-    }
+    },
+    ...(faqs?.length
+      ? [{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+        }]
+      : [])
   ];
 
   return (
@@ -93,6 +106,22 @@ export default async function LandingPage({
             fit will show up there, or <Link href="/dashboard/listings/new" className="underline">sell yours here</Link>.
           </p>
         </div>
+      )}
+
+      {children && <div className="mt-12 max-w-3xl">{children}</div>}
+
+      {faqs && faqs.length > 0 && (
+        <section className="mt-10 max-w-3xl">
+          <h2 className="font-serif text-2xl text-saddle-ink mb-4">Frequently asked questions</h2>
+          <div className="space-y-5">
+            {faqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold text-saddle-ink">{f.q}</h3>
+                <p className="text-saddle-body mt-1">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {related && related.length > 0 && (
