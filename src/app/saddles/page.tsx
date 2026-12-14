@@ -4,7 +4,7 @@ import FilterSidebar from '@/components/FilterSidebar';
 import SaddleCard from '@/components/SaddleCard';
 import { DISCIPLINE_LABELS, TREE_WIDTH_LABELS, Listing } from '@/lib/types';
 import type { Metadata } from 'next';
-import { brandPath, disciplinePath, seatFromSlug, seatPath, treePath } from '@/lib/seo';
+import { brandPath, disciplinePath, seatFromSlug, seatPath, seatSlug, treePath } from '@/lib/seo';
 import type { Discipline, TreeWidth } from '@/lib/types';
 import { applyCriteria, describeCriteria, filtersOnOptionalDetails, hasCriteria, parseCriteria, searchUrl, FOR_SALE } from '@/lib/search';
 import SaveSearchButton from '@/components/lists/SaveSearchButton';
@@ -34,8 +34,28 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   if (searchParams.discipline) {
     parts.push(DISCIPLINE_LABELS[searchParams.discipline as keyof typeof DISCIPLINE_LABELS] ?? '');
   }
-  const title = parts.length ? `${parts.join(' ')} Saddles For Sale` : 'Browse Saddles For Sale';
+  const title = parts.length ? `${parts.join(' ')} Saddles For Sale` : 'Used Saddles for Sale: English, Dressage & Western';
   const used = Object.entries(searchParams).filter(([, v]) => v !== undefined && v !== '');
+  if (used.length === 0) {
+    return {
+      title,
+      description:
+        'Shop used saddles from verified sellers: close contact, dressage, eventing, all purpose and western. Filter by seat size, tree width and brand, with a 5-day inspection window on every purchase.',
+      alternates: { canonical: '/saddles' }
+    };
+  }
+  // A filtered search with nothing in it is an empty page to Google (a "soft 404"), so keep it out of results.
+  const supabase = createClient();
+  const criteria = parseCriteria(searchParams);
+  const brandId = criteria.brand
+    ? ((await supabase.from('brands').select('id').eq('slug', criteria.brand).maybeSingle()).data?.id ?? null)
+    : null;
+  const { count } = await applyCriteria(
+    supabase.from('listings').select('id', { count: 'exact', head: true }).or(FOR_SALE),
+    criteria,
+    brandId
+  );
+  const empty = count === 0 || (criteria.brand && brandId === null);
   const only = used.length === 1 ? used[0] : null;
   const disciplineKey = only?.[0] === 'discipline' ? String(only[1]) : null;
   const treeKey = only?.[0] === 'tree' && !Array.isArray(only[1]) ? String(only[1]) : null;
@@ -59,7 +79,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
     description: `${title} on SaddleUp — matched to your horse's back width and your seat size. Buy direct from verified sellers.`,
     alternates: { canonical },
     // Combinations of several filters are for shoppers, not for search results.
-    robots: used.length > 1 && seat === null ? { index: false, follow: true } : undefined
+    robots: empty || (used.length > 1 && seat === null) ? { index: false, follow: true } : undefined
   };
 }
 
@@ -69,7 +89,7 @@ export default async function SaddlesPage({ searchParams }: { searchParams: SP }
   const criteria = parseCriteria(searchParams);
   const brand = criteria.brand ? brands?.find((b) => b.slug === criteria.brand) : undefined;
   // Brand filter only offers brands with a saddle for sale right now (plus the one already picked).
-  const { data: stocked } = await supabase.from('listings').select('brand_id').or(FOR_SALE);
+  const { data: stocked } = await supabase.from('listings').select('brand_id, seat_size, discipline').or(FOR_SALE);
   const stockedIds = new Set((stocked ?? []).map((r) => r.brand_id));
   const brandOptions = stocked ? brands.filter((b) => stockedIds.has(b.id) || b.id === brand?.id) : brands;
 
@@ -120,10 +140,18 @@ export default async function SaddlesPage({ searchParams }: { searchParams: SP }
   }
   const sellers = await getSellerChips((listings ?? []).map((l) => l.seller_id));
   const summary = describeCriteria(criteria, brand?.name);
+  const listParam = Array.isArray(searchParams.list) ? searchParams.list[0] : searchParams.list;
+  // The unfiltered page is the main shop page in search results, so it gets a real heading, a short
+  // intro and links into the brand, discipline and seat size pages (with stock right now).
+  const isMainPage = !hasCriteria(criteria) && !filterByDistance && !listParam;
+  const stockedDisciplines = Array.from(new Set((stocked ?? []).map((r) => r.discipline as Discipline)))
+    .filter((d) => d in DISCIPLINE_LABELS);
+  const stockedSeats = Array.from(new Set((stocked ?? []).map((r) => Number(r.seat_size))))
+    .filter((n) => seatFromSlug(seatSlug(n)) !== null)
+    .sort((a, b) => a - b);
   if (filterByDistance) summary.push(`Within ${within} miles of ${viewer!.label}`);
 
   // /saddles?list=<id>: choosing filters for one of the buyer's lists.
-  const listParam = Array.isArray(searchParams.list) ? searchParams.list[0] : searchParams.list;
   const editingList =
     user && isUuid(listParam)
       ? (await supabase.from('buyer_lists').select('id, name').eq('id', listParam).maybeSingle()).data
@@ -141,9 +169,22 @@ export default async function SaddlesPage({ searchParams }: { searchParams: SP }
         {editingList && (
           <ListCriteriaBanner listId={editingList.id} listName={editingList.name} hasFilters={hasCriteria(criteria)} />
         )}
-        <h1 className="text-2xl font-bold text-saddle-brown">
-          {total} {total === 1 ? 'saddle' : 'saddles'} found
-        </h1>
+        {isMainPage ? (
+          <>
+            <h1 className="text-2xl font-bold text-saddle-brown">Used saddles for sale</h1>
+            <p className="text-sm text-gray-700 mt-2 max-w-3xl">
+              {total} used {total === 1 ? 'saddle' : 'saddles'} from verified sellers: close contact, dressage, eventing,
+              all purpose and western. Every listing shows its seat size, tree width and condition, and every purchase
+              comes with a 5-day inspection window, so you can try the saddle on your horse before the sale is final.
+              Not sure what fits? <a href="/match" className="underline">Match a saddle to your horse</a> or read{' '}
+              <a href="/guides/how-to-measure-a-saddle" className="underline">how to measure a saddle</a>.
+            </p>
+          </>
+        ) : (
+          <h1 className="text-2xl font-bold text-saddle-brown">
+            {total} {total === 1 ? 'saddle' : 'saddles'} found
+          </h1>
+        )}
         {summary.length > 0 && (
           <p className="text-sm text-gray-600 mt-1">
             {summary.join(' · ')} ·{' '}
@@ -165,6 +206,40 @@ export default async function SaddlesPage({ searchParams }: { searchParams: SP }
               distance={user && listing.seller_id === user.id ? 'Your saddle' : miles.has(listing.id) ? formatMiles(miles.get(listing.id)!) : null} />
           ))}
         </div>
+        {isMainPage && (
+          <nav aria-label="Shop by" className="mt-12 border-t pt-6 space-y-4 text-sm">
+            {brandOptions.length > 0 && (
+              <div>
+                <h2 className="font-semibold text-saddle-brown mb-2">Shop used saddles by brand</h2>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                  {brandOptions.map((b) => (
+                    <li key={b.id}><a href={brandPath(b.slug)} className="underline">Used {b.name} saddles</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {stockedDisciplines.length > 0 && (
+              <div>
+                <h2 className="font-semibold text-saddle-brown mb-2">Shop by discipline</h2>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                  {stockedDisciplines.map((d) => (
+                    <li key={d}><a href={disciplinePath(d)} className="underline">{DISCIPLINE_LABELS[d]} saddles</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {stockedSeats.length > 0 && (
+              <div>
+                <h2 className="font-semibold text-saddle-brown mb-2">Shop by seat size</h2>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                  {stockedSeats.map((n) => (
+                    <li key={n}><a href={seatPath(n)} className="underline">{n}&quot; saddles</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </nav>
+        )}
         {!error && total === 0 && (
           <div className="text-center py-16">
             <p className="mb-2">No saddles match those filters yet.</p>
