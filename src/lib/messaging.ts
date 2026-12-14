@@ -1,3 +1,5 @@
+import { TEXTS_LIVE } from '@/lib/texts';
+
 // Low-level senders. Each returns a result instead of throwing, and does nothing (status
 // 'skipped') until its provider is configured, so missing setup never breaks an order.
 
@@ -8,7 +10,8 @@ export const emailConfigured = () => !!(process.env.RESEND_API_KEY && process.en
 /** Texts go out only once Twilio is set up AND TWILIO_SMS_ENABLED=on (after carrier registration). */
 export const smsConfigured = () =>
   !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_MESSAGING_SERVICE_SID) &&
-  process.env.TWILIO_SMS_ENABLED === 'on';
+  process.env.TWILIO_SMS_ENABLED === 'on' &&
+  TEXTS_LIVE;
 
 export async function sendEmail(opts: { to: string; from?: string; subject: string; html: string; text: string; idempotencyKey: string }): Promise<SendResult> {
   if (!emailConfigured()) return { status: 'skipped', detail: 'email not configured' };

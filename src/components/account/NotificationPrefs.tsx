@@ -32,13 +32,16 @@ function Switch({ on, disabled, label, onChange }: { on: boolean; disabled?: boo
 export default function NotificationPrefs({
   initial,
   textsOn,
-  messageTextsAllowed
+  messageTextsAllowed,
+  showTexts = true
 }: {
   initial: Prefs;
   /** Verified phone + agreed to texts. */
   textsOn: boolean;
   /** Their text consent covers message alerts (newer wording). */
   messageTextsAllowed: boolean;
+  /** False while texts are paused: hide the Text column. */
+  showTexts?: boolean;
 }) {
   const [prefs, setPrefs] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -62,10 +65,10 @@ export default function NotificationPrefs({
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-[1fr_auto_auto] text-sm">
+      <div className={`grid ${showTexts ? 'grid-cols-[1fr_auto_auto]' : 'grid-cols-[1fr_auto]'} text-sm`}>
         <span />
         <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-saddle-muted text-center px-2">Email</span>
-        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-saddle-muted text-center px-2">Text</span>
+        {showTexts && <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-saddle-muted text-center px-2">Text</span>}
         {ROWS.map((r) => (
           <div key={r.title} className="contents">
             <div className="py-3 border-t border-saddle-line pr-3">
@@ -79,7 +82,7 @@ export default function NotificationPrefs({
                 <Switch on={prefs[r.email]} label={`${r.title} by email`} onChange={(v) => set(r.email as PrefKey, v)} />
               ) : null}
             </div>
-            <div className="py-3 px-2 border-t border-saddle-line flex justify-center items-center">
+            {showTexts && <div className="py-3 px-2 border-t border-saddle-line flex justify-center items-center">
               {r.sms ? (
                 <Switch
                   on={prefs[r.sms] && smsUsable(r.sms)}
@@ -90,14 +93,14 @@ export default function NotificationPrefs({
               ) : (
                 <span className="text-saddle-muted w-11 text-center" aria-hidden>–</span>
               )}
-            </div>
+            </div>}
           </div>
         ))}
       </div>
-      {textsOn && !messageTextsAllowed && <p className="text-sm text-saddle-muted">To get messages by text, agree to message texts below.</p>}
+      {showTexts && textsOn && !messageTextsAllowed && <p className="text-sm text-saddle-muted">To get messages by text, agree to message texts below.</p>}
       {!prefs.messages_email && !messageTextsReaching && (
         <p role="status" className="text-sm text-red-700">
-          Heads up: with message emails and texts both off, you won’t hear about interested buyers unless you check Messages.
+          Heads up: with message emails{showTexts ? ' and texts both' : ''} off, you won’t hear about interested buyers unless you check Messages.
         </p>
       )}
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
