@@ -147,3 +147,22 @@ export async function buyLabel(from: Address, to: Address, parcel: Parcel, insur
     costCents: cents(label.shipment_cost) + cents(label.insurance_cost)
   };
 }
+
+/** TEMPORARY (preview check): the price parts of each rate for one quote. Removed before merge. */
+export async function debugRates(fromZip: string, toZip: string, parcel: Parcel, insuredCents: number, insurance = 'parcelguard') {
+  const [ids, from, to] = await Promise.all([getCarrierIds(), placeFor(fromZip), placeFor(toZip)]);
+  const res = await ss('POST', '/v1/rates', {
+    rate_options: { carrier_ids: ids },
+    shipment: {
+      validate_address: 'no_validation',
+      ship_from: { name: 'Seller', phone: '0000000000', address_line1: 'Address', city_locality: from.city, state_province: from.state, postal_code: fromZip, country_code: 'US', address_residential_indicator: 'yes' },
+      ship_to: { name: 'Buyer', phone: '0000000000', address_line1: 'Address', city_locality: to.city, state_province: to.state, postal_code: toZip, country_code: 'US', address_residential_indicator: 'yes' },
+      confirmation: 'signature',
+      insurance_provider: insurance,
+      packages: [pkg(parcel, insuredCents)]
+    }
+  });
+  return (res.rate_response?.rates ?? [])
+    .filter((r: any) => [...OFFERED, ...FALLBACK].includes(r.service_code))
+    .map((r: any) => ({ service: r.service_code, shipping: r.shipping_amount?.amount, insurance: r.insurance_amount?.amount, confirmation: r.confirmation_amount?.amount, other: r.other_amount?.amount, days: r.delivery_days }));
+}
