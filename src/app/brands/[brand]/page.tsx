@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { FOR_SALE } from '@/lib/search';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createAdminClient } from '@/lib/supabase/server';
 import LandingPage from '@/components/LandingPage';
 import { DISCIPLINE_LABELS, type Discipline, type Listing } from '@/lib/types';
 import { brandPath, disciplinePath } from '@/lib/seo';
@@ -19,7 +19,14 @@ async function load(slug: string) {
     .eq('brand_id', brand.id)
     .order('created_at', { ascending: false })
     .limit(60);
-  return { brand, listings: (data ?? []) as Listing[] };
+  // Has this brand ever been listed on SaddleUp (sold or taken down counts)? Those pages have
+  // already been found in search, so they stay indexed even when nothing is for sale right now.
+  const { count } = await createAdminClient()
+    .from('listings')
+    .select('id', { count: 'exact', head: true })
+    .eq('brand_id', brand.id)
+    .neq('status', 'draft');
+  return { brand, listings: (data ?? []) as Listing[], everListed: (count ?? 0) > 0 };
 }
 
 function introFor(name: string) {
@@ -36,8 +43,9 @@ export async function generateMetadata({ params }: { params: { brand: string } }
     title: content?.metaTitle ?? `Used ${found.brand.name} Saddles for Sale`,
     description: content?.metaDescription ?? introFor(found.brand.name),
     alternates: { canonical: brandPath(found.brand.slug) },
-    // An empty brand page is thin unless it has written content (prices, stamp guide, FAQs).
-    robots: found.listings.length || content ? undefined : { index: false, follow: true }
+    // Stays indexed while anything is listed, when it has written content (prices, stamp guide,
+    // FAQs), or when the brand has been listed before. Only brands never seen on SaddleUp are hidden.
+    robots: found.listings.length || content || found.everListed ? undefined : { index: false, follow: true }
   };
 }
 

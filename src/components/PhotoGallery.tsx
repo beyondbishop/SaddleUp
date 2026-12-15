@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 
 /**
  * Listing photo gallery: swipe on phones (native scroll-snap), arrows + thumbnails on desktop,
@@ -105,15 +106,17 @@ export default function PhotoGallery({
                 setIndex(i);
                 setFullscreen(true);
               }}
-              className="shrink-0 w-full h-full snap-center cursor-zoom-in"
+              className="relative shrink-0 w-full h-full snap-center cursor-zoom-in"
               aria-label={`View photo ${i + 1} of ${count} full screen`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {/* Resized and served as WebP/AVIF by Next.js, instead of the original phone photo. */}
+              <Image
                 src={src}
                 alt={`${alt} — photo ${i + 1}`}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                className="w-full h-full object-contain"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                priority={i === 0}
+                className="object-contain"
               />
             </button>
           ))}
@@ -148,8 +151,7 @@ export default function PhotoGallery({
                 i === index ? 'border-saddle-brown' : 'border-transparent opacity-70 hover:opacity-100'
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" className="w-full h-full object-cover" />
+              <Image src={src} alt="" width={80} height={80} sizes="80px" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>

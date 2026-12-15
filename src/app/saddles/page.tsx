@@ -34,7 +34,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   if (searchParams.discipline) {
     parts.push(DISCIPLINE_LABELS[searchParams.discipline as keyof typeof DISCIPLINE_LABELS] ?? '');
   }
-  const title = parts.length ? `${parts.join(' ')} Saddles For Sale` : 'Used Saddles for Sale: English, Dressage & Western';
+  const title = parts.length ? `${parts.join(' ')} Saddles For Sale` : 'Used English Saddles for Sale: Close Contact, Eventing & Dressage';
   const used = Object.entries(searchParams).filter(([, v]) => v !== undefined && v !== '');
   if (used.length === 0) {
     return {

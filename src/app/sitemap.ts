@@ -67,6 +67,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Brand pages with written content stay in the sitemap even when nothing is listed.
   for (const slug of Object.keys(BRAND_CONTENT)) if (!brands.has(slug)) brands.set(slug, now);
 
+  // So do brands that have been listed before (sold or taken down): their pages stay indexed.
+  // Sold and removed listings are hidden from the anonymous key, so read just the brand slugs
+  // with the service key.
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { autoRefreshToken: false, persistSession: false }
+    });
+    const { data: past } = await admin.from('listings').select('updated_at, brands(slug)').neq('status', 'draft');
+    for (const l of past ?? []) {
+      const slug = (l.brands as unknown as { slug: string } | null)?.slug;
+      if (slug && slug !== 'other' && !brands.has(slug)) brands.set(slug, new Date(l.updated_at));
+    }
+  }
+
   return [
     ...core,
     ...Array.from(disciplines, ([d, lastModified]) => ({
