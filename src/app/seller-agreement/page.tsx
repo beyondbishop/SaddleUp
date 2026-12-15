@@ -1,6 +1,6 @@
 import { SELLER_FEE_CAP_DOLLARS, SELLER_FEE_PERCENT } from '@/lib/fees';
 
-export const metadata = { title: 'Seller Agreement' };
+export const metadata = { title: 'Seller Agreement', alternates: { canonical: '/seller-agreement' } };
 
 export default function SellerAgreementPage() {
   return (

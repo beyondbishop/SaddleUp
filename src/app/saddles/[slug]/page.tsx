@@ -5,7 +5,7 @@ import FairPriceRange from '@/components/FairPriceRange';
 import { TREE_WIDTH_LABELS, DISCIPLINE_LABELS, PANEL_FLOCKING_LABELS, TRIAL_POLICY_LABELS, Listing } from '@/lib/types';
 import FavoriteButton from '@/components/FavoriteButton';
 import PhotoGallery from '@/components/PhotoGallery';
-import { SITE_URL, disciplinePath, treePath } from '@/lib/seo';
+import { SITE_URL, brandPath, disciplinePath, seatPath, treePath } from '@/lib/seo';
 import ViewTracker from '@/components/ViewTracker';
 import BuyButton from '@/components/BuyButton';
 import InquiryBox from '@/components/InquiryBox';
@@ -16,7 +16,7 @@ import { CONDITION_LABELS, isForSale, type Condition } from '@/lib/search';
 import { getViewer } from '@/lib/roles';
 
 const NotStated = () => <span className="text-gray-500 italic">Not stated</span>;
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Avatar from '@/components/Avatar';
 import { getSellerFace } from '@/lib/avatar';
 import { sellerRating } from '@/lib/reviews';
@@ -40,15 +40,48 @@ async function getListing(slug: string) {
   return sold as unknown as Listing | null;
 }
 
+/** "Close Contact", "Dressage"… the saddle type shoppers search for. */
+const SADDLE_TYPE: Record<Listing['discipline'], string> = {
+  hunter_jumper: 'Close Contact',
+  dressage: 'Dressage',
+  all_purpose: 'All Purpose',
+  eventing: 'Eventing',
+  pony_child: 'Pony',
+  western: 'Western',
+  endurance: 'Endurance'
+};
+
+/** Search-friendly title: "Used 17" Prestige X-Meredith Close Contact Saddle, Medium Tree". */
+function seoTitle(l: Listing) {
+  const used = l.condition === 'new' ? '' : 'Used ';
+  const brand = l.brands?.name && l.brands.slug !== 'other' ? `${l.brands.name} ` : '';
+  const tree = l.tree_width ? `, ${TREE_WIDTH_LABELS[l.tree_width]} Tree` : '';
+  return `${used}${l.seat_size}" ${brand}${l.model} ${SADDLE_TYPE[l.discipline]} Saddle${tree}`;
+}
+
+/** A listing taken down (or never public): send search traffic to its brand page instead of a 404. */
+async function goneListingRedirect(slug: string) {
+  const { data } = await createAdminClient()
+    .from('listings')
+    .select('status, brands(slug)')
+    .eq('slug', slug)
+    .maybeSingle();
+  if (!data || data.status !== 'removed') return;
+  const brand = (data.brands as unknown as { slug: string } | null)?.slug;
+  permanentRedirect(brand && brand !== 'other' ? brandPath(brand) : '/saddles');
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const listing = await getListing(params.slug);
   if (!listing) return {};
-  const title = `${listing.seat_size}" ${listing.brands?.name ? `${listing.brands.name} ` : ''}${listing.model}${listing.tree_width ? ` — ${TREE_WIDTH_LABELS[listing.tree_width]} Tree` : ''}`;
+  const title = seoTitle(listing);
+  const price = (listing.price_cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const condition = listing.condition ? (CONDITION_LABELS[listing.condition as Condition] ?? listing.condition).toLowerCase() : null;
   return {
     title,
     description:
       listing.meta_description ??
-      `${title}, ${DISCIPLINE_LABELS[listing.discipline]} saddle for sale on SaddleUp. Condition: ${listing.condition ?? 'used'}.`,
+      `${title} for sale, ${price}${condition ? `, ${condition} condition` : ''}. 5-day fit check with payment held, and insured shipping on SaddleUp.`,
     alternates: { canonical: `/saddles/${listing.slug}` },
     openGraph: { images: listing.images?.[0] ? [listing.images[0]] : [] },
     // Saddles shoppers can see (live, plus unclaimed ones showing on the site) belong in search
@@ -59,7 +92,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 export default async function ListingPage({ params }: { params: { slug: string } }) {
   const listing = await getListing(params.slug);
-  if (!listing) return notFound();
+  if (!listing) {
+    await goneListingRedirect(params.slug);
+    return notFound();
+  }
 
   const price = listing.price_cents / 100;
 
@@ -161,8 +197,32 @@ export default async function ListingPage({ params }: { params: { slug: string }
     ]
   };
 
+  const brandSlug = listing.brands?.slug && listing.brands.slug !== 'other' ? listing.brands.slug : null;
+  const crumbs = [
+    { name: 'Saddles', path: '/saddles' },
+    ...(brandSlug ? [{ name: listing.brands!.name, path: brandPath(brandSlug) }] : []),
+    { name: `${listing.seat_size}"`, path: seatPath(Number(listing.seat_size)) }
+  ];
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SITE_URL}${c.path}` })),
+      { '@type': 'ListItem', position: crumbs.length + 1, name: `${listing.brands?.name ?? ''} ${listing.model}`.trim() }
+    ]
+  };
+
   return (
     <div className="py-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <nav aria-label="Breadcrumb" className="md:col-span-2 -mb-4 text-sm text-saddle-muted">
+        {crumbs.map((c) => (
+          <span key={c.path}>
+            <a href={c.path} className="hover:underline">{c.name}</a> ›{' '}
+          </span>
+        ))}
+        <span>{listing.model}</span>
+      </nav>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       {(notPublic || canEdit || (awaitingSeller && isAdmin)) && (
         <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 bg-saddle-sand border border-saddle-line rounded p-3 text-sm">
           <span>
@@ -222,7 +282,24 @@ export default async function ListingPage({ params }: { params: { slug: string }
         </p>
         <FairPriceRange price={price} low={(listing as any).price_range_low ?? null} high={(listing as any).price_range_high ?? null} />
 
+        <h2 className="font-semibold text-saddle-ink mb-2">Specifications</h2>
         <dl className="grid grid-cols-2 gap-y-2 text-sm mb-6">
+          {brandSlug && (
+            <>
+              <dt className="text-gray-500">Brand</dt>
+              <dd>
+                <a href={brandPath(brandSlug)} className="underline hover:text-saddle-brown">
+                  {listing.brands!.name}
+                </a>
+              </dd>
+            </>
+          )}
+          <dt className="text-gray-500">Seat Size</dt>
+          <dd>
+            <a href={seatPath(Number(listing.seat_size))} className="underline hover:text-saddle-brown">
+              {listing.seat_size}&quot;
+            </a>
+          </dd>
           <dt className="text-gray-500">Discipline</dt>
           <dd>
             <a href={disciplinePath(listing.discipline)} className="underline hover:text-saddle-brown">
@@ -307,6 +384,7 @@ export default async function ListingPage({ params }: { params: { slug: string }
           </p>
         ) : null}
 
+        <h2 className="font-semibold text-saddle-ink mb-2">About this saddle</h2>
         <p className="mb-6 whitespace-pre-line">{listing.description}</p>
 
         {awaitingSeller ? (
